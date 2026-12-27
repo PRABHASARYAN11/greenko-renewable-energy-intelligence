@@ -23,10 +23,14 @@ export function StatusBadge({ status }) {
 }
 
 export function AnomalyBadge({ detected, alertType }) {
-  if (alertType === 'FAILURE_RISK') {
+  if (detected && alertType === 'FAILURE_RISK') {
     return (
-      <span className="badge badge-critical" data-anomaly="failure-risk">
-        Failure risk
+      <span
+        className="badge badge-anomaly"
+        data-anomaly="failure-risk"
+        title="Readings are unusual and the failure classifier gives WARNING or CRITICAL risk."
+      >
+        Failure risk · unusual readings
       </span>
     );
   }
@@ -38,7 +42,11 @@ export function AnomalyBadge({ detected, alertType }) {
     );
   }
   return (
-    <span className="badge badge-clear" data-anomaly="false">
+    <span
+      className="badge badge-clear"
+      data-anomaly="false"
+      title={alertType === 'FAILURE_RISK' ? 'No anomaly flag. The failure risk comes from the failure classifier.' : 'Readings are not flagged as unusual.'}
+    >
       Not flagged
     </span>
   );

@@ -35,6 +35,28 @@ export function isPlaceholderModel(modelVersion) {
   return !modelVersion || String(modelVersion).startsWith('placeholder');
 }
 
+// A status older than this is marked stale so old readings never look fresh.
+export const STALE_AFTER_MS = 15 * 60 * 1000;
+
+export function isStale(value, now = Date.now(), maxAgeMs = STALE_AFTER_MS) {
+  if (!value) return false;
+  const time = new Date(value).getTime();
+  if (Number.isNaN(time)) return false;
+  return now - time > maxAgeMs;
+}
+
+// Short age text for stale badges: '3 min', '2 h', '2 d'.
+export function formatAge(value, now = Date.now()) {
+  if (!value) return '';
+  const time = new Date(value).getTime();
+  if (Number.isNaN(time)) return '';
+  const age = Math.max(0, now - time);
+  if (age < 60_000) return `${Math.max(1, Math.round(age / 1000))} s`;
+  if (age < 3_600_000) return `${Math.round(age / 60_000)} min`;
+  if (age < 86_400_000) return `${Math.round(age / 3_600_000)} h`;
+  return `${Math.round(age / 86_400_000)} d`;
+}
+
 // Map engine/backend direction values or legacy text to 'up', 'down' or null.
 export function directionKey(direction) {
   if (typeof direction !== 'string') return null;

@@ -13,7 +13,8 @@ engineer).
 
 **Repository (public):** https://github.com/PRABHASARYAN11/greenko-renewable-energy-intelligence  
 **Company-visit poster (one 16:9 slide):** `docs/presentation/greenko_company_visit_poster.pptx` (editable) · `docs/presentation/greenko_company_visit_poster.pdf`  
-**Final release report:** `docs/final_company_release_report.md`
+**Final release report:** `docs/final_company_release_report.md`  
+**Real-world UX, stress and reliability audit:** `docs/real_world_user_acceptance_report.md`
 
 ![Dashboard overview](docs/screenshots/dashboard-overview.png)
 
@@ -36,10 +37,12 @@ engineer).
   `company-demo-pump01-critical.png`, `company-demo-motor02-anomaly-only.png`,
   `asset-detail-unreliable-bearing02.png`, `company-demo-alerts.png`,
   `dashboard-ml-unavailable.png`, `dashboard-mobile.png`.
-- **Verified in the final check**: backend **38 passed**, ML **65 passed**, frontend
-  **9 passed**, production build passed; model artifact unchanged (SHA-256
+- **Verified after the real-world UX and performance audit (27 Dec 2026)**: backend
+  **42 passed**, ML **65 passed**, frontend **12 passed**, production build passed;
+  model artifact unchanged (SHA-256
   `587c48e5efd7d1dcb8cd219c2fa974a16cd3d190728be9cef0acf2f01c152905`).
-  Details: `docs/final_company_release_report.md`.
+  Details: `docs/real_world_user_acceptance_report.md` and
+  `docs/final_company_release_report.md`.
 
 ## Architecture and components
 
@@ -217,7 +220,7 @@ backend/
     check_simulator_vs_engine.py   simulator modes through the real ml_engine
     e2e_scenarios.py               live end-to-end checks (scenarios 1–4, 6, 7)
     check_ml_unavailable.py        live placeholder checks (scenario 5)
-  tests/                 pytest (38 tests)
+  tests/                 pytest (42 tests)
   requirements.txt
 frontend/
   src/App.jsx            dashboard shell, four section tabs, polling (5 s), charts, table,
@@ -230,6 +233,7 @@ frontend/
                          (status/reliability badges use class + icon + text)
   src/api.js             API client
   src/App.test.jsx       Vitest tests (9 tests)
+  src/helpers.test.js    Vitest helper tests (3 tests)
   public/favicon.svg     emblem favicon
   package.json, package-lock.json, vite.config.js, index.html
 simulator/
@@ -364,6 +368,7 @@ python simulator.py --rounds 12 --interval 5
 
 ```powershell
 python simulator.py --once                                          # one round for all 8 assets
+python simulator.py --url http://127.0.0.1:8100 --rounds 10 --interval 0.2  # another backend port (default http://127.0.0.1:8000)
 python simulator.py --rounds 12 --interval 5                        # mixed modes, every 5 s
 python simulator.py --asset TURBINE_01 --mode degradation --rounds 15 --interval 2
 python simulator.py --asset PUMP_02 --mode abnormal --rounds 1
@@ -445,14 +450,17 @@ Base prefix: `/api`. Interactive docs at `/docs`.
 | GET | `/health` | Service and database health |
 | GET | `/api/assets` | List all assets (unique ids, type, name, location) |
 | GET | `/api/assets/{asset_id}/health` | Latest reading, latest prediction, health status, reading/prediction counts |
-| POST | `/api/readings` | Store a reading and run a prediction (201). 422 if the payload is invalid or the engine rejects the values; nothing is stored then. Model unavailable → 201 with a marked placeholder prediction. |
+| POST | `/api/readings` | Store a reading and run a prediction (201). 422 if the payload is invalid (strict JSON-number sensors, `asset_id` 1–64 characters), the asset is not registered or `asset_type` does not match it, or the engine rejects the values; nothing is stored then. Model unavailable → 201 with a marked placeholder prediction. |
 | GET | `/api/readings?asset_id=&asset_type=&limit=` | Recent readings, newest first |
 | GET | `/api/readings/{asset_id}/history?limit=` | Latest `limit` readings for one asset, oldest first |
-| POST | `/api/predict` | Run and store a prediction without storing a reading. 422 on rejected values. |
+| POST | `/api/predict` | Run and store a prediction without storing a reading. 422 on rejected values or an unknown/mismatched asset. |
 | GET | `/api/predictions/latest?limit=` | Recent predictions, newest first |
 | GET | `/api/predictions/{asset_id}?limit=` | Predictions for one asset |
 | GET | `/api/alerts?limit=&alert_type=&latest_only=` | Current alerts. `alert_type` filter: `FAILURE_RISK` or `ANOMALY`. `latest_only=true` (default) checks the latest prediction per asset; `latest_only=false` searches history. Placeholder rows are excluded. |
 | GET | `/api/overview` | Fleet counts (`healthy`, `warning`, `critical`, `unknown`, `anomaly_count`, `unreliable_count`), ML engine status, per-asset health with `top_factors`, `factor_details`, explanation fields, `in_training_range`, `warnings`, `is_placeholder` |
+
+All timestamps are ISO-8601 in UTC with an explicit offset (`+00:00` or `Z`). List
+endpoints clamp `limit` to `0…cap`; `limit=0` or a negative value returns an empty list.
 
 ### Sensor payload
 
@@ -578,8 +586,9 @@ cd backend
 python -m pytest tests -q
 ```
 
-Expected: **38 passed**. Covers: sensor ingestion (stored reading + prediction,
-validation, engine-rejected values → 422 with rollback), historical data (limit, order,
+Expected: **42 passed**. Covers: sensor ingestion (stored reading + prediction,
+validation, engine-rejected values → 422 with rollback, unknown or mismatched asset →
+422, UTC-offset timestamps, negative/zero limits), historical data (limit, order,
 filters), prediction API (contract fields incl. engine reliability/explanation fields
 and structured `factor_details`, storage, listing, numeric SHAP values matching engine
 output, legacy rows with only text factors, missing optional fields), missing ML model
@@ -598,7 +607,7 @@ npx vitest run
 npm run build
 ```
 
-Expected: **9 passed**; build completes with a chunk-size warning only (Recharts bundle).
+Expected: **12 passed** (9 App tests + 3 helper tests); build completes with a chunk-size warning only (Recharts bundle).
 Covers: all 8 assets displayed with unique ids and types, distinct
 NORMAL/WARNING/CRITICAL/UNKNOWN badges, counts, prediction rendering (probability, risk,
 top factors with numeric SHAP log-odds and direction, factor descriptions, recommendation,

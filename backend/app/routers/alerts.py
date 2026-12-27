@@ -27,7 +27,7 @@ router = APIRouter(tags=["alerts"])
 
 
 @router.get("/alerts", response_model=list[PredictionResponse])
-async def list_alerts(
+def list_alerts(
     limit: int = 50,
     alert_type: str | None = Query(
         default=None,
@@ -39,6 +39,9 @@ async def list_alerts(
     ),
     db: Session = Depends(get_db),
 ):
+    max_items = max(0, min(limit, 2000))
+    if max_items == 0:
+        return []
     query = select(Prediction)
     if latest_only:
         latest_ids = select(func.max(Prediction.id)).group_by(Prediction.asset_id)
@@ -58,6 +61,6 @@ async def list_alerts(
         if wanted and kind != wanted:
             continue
         alerts.append(PredictionResponse(**prediction_payload(row)))
-        if len(alerts) >= limit:
+        if len(alerts) >= max_items:
             break
     return alerts

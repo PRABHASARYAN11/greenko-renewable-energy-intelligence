@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 
+from fastapi import HTTPException
+
 from app import ml_adapter
 from app.explanations import (
     alert_type_for,
@@ -12,7 +14,32 @@ from app.explanations import (
     parse_list,
     resolve_in_training_range,
 )
-from app.models import Prediction
+from app.models import Asset, Prediction
+
+
+def ensure_registered_asset(db, asset_id: str, asset_type: str) -> None:
+    """Reject readings for unknown assets or with the wrong asset type (HTTP 422).
+
+    A typo in asset_id would otherwise be stored, scored with the wrong model
+    (asset_type is a model feature) and appear as an alert outside the fleet.
+    """
+    asset = db.get(Asset, asset_id)
+    if asset is None:
+        raise HTTPException(
+            status_code=422,
+            detail=(
+                f"Unknown asset_id '{asset_id}'. Send readings only for registered assets "
+                "(see GET /api/assets)."
+            ),
+        )
+    if asset.asset_type != asset_type:
+        raise HTTPException(
+            status_code=422,
+            detail=(
+                f"asset_type '{asset_type}' does not match the registered type "
+                f"'{asset.asset_type}' for asset '{asset_id}'."
+            ),
+        )
 
 
 def prediction_payload(row: Prediction) -> dict:

@@ -1,25 +1,42 @@
-"""Pydantic schemas matching the ML integration contract."""
+"""Pydantic schemas matching the ML integration contract.
+
+Sensor values must be JSON numbers: booleans, numeric strings and non-finite
+values (NaN / Infinity) are rejected with HTTP 422 before anything is stored.
+"""
 
 from __future__ import annotations
 
+import math
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationInfo, field_validator
 
 AssetType = Literal["hydro_turbine", "pump", "motor", "bearing"]
 
 
 class Sensors(BaseModel):
-    temperature_c: float = Field(..., description="Temperature in Celsius")
-    vibration_mm_s: float = Field(..., ge=0)
-    pressure_bar: float = Field(..., ge=0)
-    rpm: float = Field(..., ge=0)
-    current_a: float = Field(..., ge=0)
+    temperature_c: float = Field(..., description="Temperature in Celsius", allow_inf_nan=False)
+    vibration_mm_s: float = Field(..., ge=0, description="Vibration in mm/s", allow_inf_nan=False)
+    pressure_bar: float = Field(..., ge=0, description="Pressure in bar", allow_inf_nan=False)
+    rpm: float = Field(..., ge=0, description="Speed in RPM", allow_inf_nan=False)
+    current_a: float = Field(..., ge=0, description="Current in A", allow_inf_nan=False)
+
+    @field_validator("*", mode="before")
+    @classmethod
+    def _require_json_number(cls, value, info: ValidationInfo):
+        """Reject booleans, strings and non-finite values (e.g. raw JSON NaN)."""
+        if isinstance(value, bool):
+            raise ValueError(f"{info.field_name} must be a number, not true/false")
+        if isinstance(value, str):
+            raise ValueError(f"{info.field_name} must be a JSON number, not a string")
+        if isinstance(value, float) and not math.isfinite(value):
+            raise ValueError(f"{info.field_name} must be a finite number")
+        return value
 
 
 class PredictRequest(BaseModel):
-    asset_id: str
+    asset_id: str = Field(..., min_length=1, max_length=64, description="Asset identifier")
     asset_type: AssetType
     sensors: Sensors
 

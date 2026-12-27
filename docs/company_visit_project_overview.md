@@ -391,9 +391,10 @@ Verified on the running system (backend, SQLite, simulator, dashboard):
 | Invalid payload (missing field, wrong asset type) | HTTP 422; nothing stored |
 | Model unavailable (`GREENKO_DISABLE_ML=1`) | placeholder-v0, probability null, UNKNOWN, no alert, engine pill "ML engine unavailable · placeholder mode", no fabricated score |
 
-Automated checks (final run, 27 Dec 2026): 38 backend pytest tests passed, 9 frontend
+Automated checks (after the real-world UX and performance audit, 27 Dec 2026): 42 backend pytest tests passed, 12 frontend
 Vitest tests passed, frontend production build completed, 65 ML engine tests passed
-(recorded in `ml_engine/reports/final_ml_release_audit.md`). The model artifact SHA-256
+(recorded in `ml_engine/reports/final_ml_release_audit.md`; audit details in
+`docs/real_world_user_acceptance_report.md`). The model artifact SHA-256
 is unchanged: `587c48e5efd7d1dcb8cd219c2fa974a16cd3d190728be9cef0acf2f01c152905`.
 
 ---

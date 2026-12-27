@@ -7,6 +7,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
@@ -78,6 +79,26 @@ app.include_router(alerts_router, prefix=API_PREFIX)
 app.include_router(overview_router, prefix=API_PREFIX)
 
 
+@app.exception_handler(RequestValidationError)
+async def request_validation_handler(request: Request, exc: RequestValidationError):
+    """Return clean 422 details for bad input.
+
+    The default FastAPI handler echoes the rejected input. For raw JSON NaN or
+    Infinity that echo cannot be serialized as JSON and becomes a 500 error, so
+    only the field location, message and error type are returned here.
+    """
+    errors = []
+    for error in exc.errors():
+        errors.append(
+            {
+                "loc": [str(part) for part in error.get("loc", [])],
+                "msg": str(error.get("msg", "Invalid value")),
+                "type": str(error.get("type", "value_error")),
+            }
+        )
+    return JSONResponse(status_code=422, content={"detail": errors})
+
+
 @app.exception_handler(Exception)
 async def unhandled_exception_handler(request: Request, exc: Exception):
     logger.exception("Unhandled exception for %s %s", request.method, request.url)
@@ -86,13 +107,14 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
         content={
             "type": "about:blank",
             "title": "Internal Server Error",
-            "detail": str(exc),
+            # Do not leak SQL statements, file paths or stack details to clients.
+            "detail": "Internal server error. Check the backend log for details.",
         },
     )
 
 
 @app.get("/health", tags=["meta"])
-async def health():
+def health():
     with engine.connect() as conn:
         conn.execute(text("SELECT 1"))
     return {"status": "ok", "version": app.version}

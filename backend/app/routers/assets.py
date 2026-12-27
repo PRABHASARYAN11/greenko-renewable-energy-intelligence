@@ -30,13 +30,13 @@ def health_from_risk(risk_level: str | None) -> str:
 
 
 @router.get("/assets", response_model=list[AssetResponse])
-async def list_assets(db: Session = Depends(get_db)):
+def list_assets(db: Session = Depends(get_db)):
     assets = db.scalars(select(Asset).order_by(Asset.id)).all()
     return assets
 
 
 @router.get("/assets/{asset_id}/health", response_model=AssetHealthResponse)
-async def asset_health(asset_id: str, db: Session = Depends(get_db)):
+def asset_health(asset_id: str, db: Session = Depends(get_db)):
     asset = db.get(Asset, asset_id)
     if asset is None:
         # Allow health checks for unregistered assets with stored data.

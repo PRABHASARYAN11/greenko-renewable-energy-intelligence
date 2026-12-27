@@ -23,7 +23,7 @@ router = APIRouter(tags=["overview"])
 
 
 @router.get("/overview")
-async def overview(db: Session = Depends(get_db)):
+def overview(db: Session = Depends(get_db)):
     assets = db.scalars(select(Asset).order_by(Asset.id)).all()
     healthy = warning = critical = unknown = 0
     anomaly_count = 0

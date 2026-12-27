@@ -210,3 +210,22 @@ def test_ingested_normal_reading_creates_no_alert(client, normal_sensors, ml_ava
     assert newest["in_training_range"] is True
     assert newest["alert_type"] is None
     assert newest["id"] not in {a["id"] for a in _alerts(client)}
+
+
+def test_alerts_limit_zero_returns_empty_list(client, db_session):
+    """limit=0 must return no alerts, not one."""
+    now = datetime.now(timezone.utc)
+    _insert(
+        db_session,
+        asset_id="ALERT_TEST_LIMIT_ZERO",
+        risk_level="CRITICAL",
+        failure_probability=0.9,
+        anomaly_detected=False,
+        predicted_at=now,
+    )
+    r = client.get("/api/alerts", params={"limit": 0})
+    assert r.status_code == 200
+    assert r.json() == []
+    r = client.get("/api/alerts", params={"limit": 1})
+    assert r.status_code == 200
+    assert len(r.json()) == 1

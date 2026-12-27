@@ -611,11 +611,13 @@ containerization and CI/CD would normally be added.
 **Q79. What tests exist?**
 ML engine: 65 pytest tests (`python -m pytest tests/test_ml_engine.py -q`), covering
 contract fields and types, validation, artifact errors, anomaly/range rules,
-explanations, determinism, evaluation helpers and demo scripts. Backend: 38 pytest
+explanations, determinism, evaluation helpers and demo scripts. Backend: 42 pytest
 tests (`cd backend; python -m pytest tests -q`) covering ingestion, 422 rollback,
-history, prediction fields, placeholder, health, overview counts and alerts. Frontend:
-9 Vitest tests (`cd frontend; npx vitest run`) covering statuses, counts, SHAP display,
-reliability badges, alert split, placeholder, charts and backend-unreachable message.
+history, prediction fields, placeholder, health, overview counts, alerts, UTC-offset
+timestamps, registered-asset checks and limit clamping. Frontend: 12 Vitest tests
+(`cd frontend; npx vitest run`) covering statuses, counts, SHAP display, reliability
+badges, alert split, placeholder, charts and backend-unreachable message. The
+real-world UX and performance audit is in `docs/real_world_user_acceptance_report.md`.
 Frontend build (`npm run build`) passes. Live scenario checks are in
 `backend/scripts/e2e_scenarios.py` and `check_ml_unavailable.py`.
 

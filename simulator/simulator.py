@@ -20,6 +20,7 @@ Usage:
   python simulator.py --once
   python simulator.py --interval 5 --rounds 12
   python simulator.py --asset TURBINE_01 --mode degradation --rounds 5 --interval 2
+  python simulator.py --url http://127.0.0.1:8100 --rounds 3 --interval 1
 """
 
 from __future__ import annotations
@@ -116,6 +117,7 @@ def run_once() -> None:
 
 
 def main() -> None:
+    global BACKEND_URL
     parser = argparse.ArgumentParser(description="Greenko sensor simulator")
     parser.add_argument("--once", action="store_true", help="Send one round and exit")
     parser.add_argument("--rounds", type=int, default=0, help="Number of rounds (0 = forever)")
@@ -127,7 +129,14 @@ def main() -> None:
         default="mixed",
         help="Simulation mode (default: mixed random)",
     )
+    parser.add_argument(
+        "--url",
+        default=BACKEND_URL,
+        help=f"Backend base URL (default: {BACKEND_URL})",
+    )
     args = parser.parse_args()
+
+    BACKEND_URL = args.url.rstrip("/")
 
     fleet = {args.asset: FLEET[args.asset]} if args.asset else FLEET
 
@@ -142,7 +151,7 @@ def main() -> None:
                 print(f"[round {round_no}] OK {asset_id} mode={mode} -> #{result['id']}")
             except Exception as exc:  # noqa: BLE001
                 print(f"[round {round_no}] FAILED {asset_id}: {exc}", file=sys.stderr)
-                print("Is the backend running? uvicorn app.main:app --port 8000", file=sys.stderr)
+                print(f"Is the backend running at {BACKEND_URL}? uvicorn app.main:app --port 8000", file=sys.stderr)
                 raise SystemExit(1)
         if args.once or (args.rounds and round_no >= args.rounds):
             break

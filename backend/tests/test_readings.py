@@ -1,5 +1,7 @@
 """Sensor ingestion and historical data tests."""
 
+from datetime import datetime
+
 from sqlalchemy import select
 
 from app.models import Prediction, SensorReading
@@ -95,3 +97,49 @@ def test_readings_list_filters_by_asset(client, payload):
     rows = r.json()
     assert len(rows) >= 1
     assert all(row["asset_id"] == "TURBINE_01" for row in rows)
+
+
+def test_timestamps_are_returned_with_utc_offset(client, payload):
+    """API timestamps carry UTC so clients do not read them as local time."""
+    r = client.post("/api/readings", json=payload)
+    assert r.status_code == 201
+    stamp = r.json()["recorded_at"]
+    parsed = datetime.fromisoformat(stamp)
+    assert parsed.tzinfo is not None
+    assert parsed.utcoffset().total_seconds() == 0
+
+    rows = _history(client, "TURBINE_01", limit=1)
+    assert datetime.fromisoformat(rows[-1]["recorded_at"]).utcoffset().total_seconds() == 0
+    overview = client.get("/api/overview").json()
+    predicted = next(a for a in overview["assets"] if a["asset_id"] == "TURBINE_01")["predicted_at"]
+    assert datetime.fromisoformat(predicted).utcoffset().total_seconds() == 0
+
+
+def test_negative_or_zero_limit_returns_no_rows(client, payload):
+    """A negative limit must not bypass the cap and return the whole table."""
+    assert client.post("/api/readings", json=payload).status_code == 201
+    for path in (
+        "/api/readings?limit=-1",
+        "/api/readings/TURBINE_01/history?limit=-1",
+        "/api/predictions/latest?limit=-1",
+        "/api/predictions/TURBINE_01?limit=-1",
+    ):
+        r = client.get(path)
+        assert r.status_code == 200, path
+        assert r.json() == [], path
+
+
+def test_ingest_rejects_unknown_asset_and_mismatched_type(client, payload):
+    """A typo in asset_id or a wrong asset_type must not be stored or scored."""
+    unknown = {**payload, "asset_id": "PUMP_99_TYPO"}
+    r = client.post("/api/readings", json=unknown)
+    assert r.status_code == 422, r.text
+    assert "Unknown asset_id" in r.json()["detail"]
+    assert client.post("/api/predict", json=unknown).status_code == 422
+
+    wrong_type = {**payload, "asset_id": "PUMP_01", "asset_type": "hydro_turbine"}
+    r = client.post("/api/readings", json=wrong_type)
+    assert r.status_code == 422, r.text
+    assert "does not match the registered type" in r.json()["detail"]
+    history = client.get("/api/readings/PUMP_99_TYPO/history").json()
+    assert history == []

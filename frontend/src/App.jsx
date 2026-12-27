@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Bar,
   BarChart,
@@ -28,9 +28,11 @@ import {
 } from './components';
 import { BrandMark } from './brand';
 import {
+  formatAge,
   formatPercent,
   formatTime,
   isPlaceholderModel,
+  isStale,
   sensorLabel,
   splitAlerts,
   statusMeta,
@@ -152,17 +154,41 @@ function AlertCard({ kind, items }) {
   );
 }
 
+// True on phone-width screens. Used to rotate the bar-chart labels so every
+// asset keeps its own label (Recharts otherwise drops labels and a bar can
+// look attached to the wrong asset).
+function useIsNarrow() {
+  const query = '(max-width: 640px)';
+  const get = () => (typeof window !== 'undefined' && window.matchMedia ? window.matchMedia(query).matches : false);
+  const [narrow, setNarrow] = useState(get);
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
+    const mq = window.matchMedia(query);
+    const onChange = (e) => setNarrow(e.matches);
+    setNarrow(mq.matches);
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+    return () => { if (mq.removeEventListener) mq.removeEventListener('change', onChange); };
+  }, []);
+  return narrow;
+}
+
 export default function App() {
   const [overview, setOverview] = useState(null);
   const [alerts, setAlerts] = useState([]);
-  const [history, setHistory] = useState([]);
+  const [history, setHistory] = useState(null);
   const [health, setHealth] = useState(null);
   const [selectedAsset, setSelectedAsset] = useState('TURBINE_01');
   const [tab, setTab] = useState('overview');
   const [error, setError] = useState('');
   const [updatedAt, setUpdatedAt] = useState(null);
+  // Every refresh gets a sequence number. A late response from an older request
+  // (for example after switching asset) is ignored so it cannot overwrite the
+  // current asset's readings or charts.
+  const requestSeq = useRef(0);
+  const narrowChart = useIsNarrow();
 
   const refresh = useCallback(async () => {
+    const seq = ++requestSeq.current;
     try {
       const [ov, al, h, ah] = await Promise.all([
         fetchOverview(),
@@ -170,6 +196,7 @@ export default function App() {
         fetchHistory(selectedAsset, 60),
         fetchAssetHealth(selectedAsset),
       ]);
+      if (seq !== requestSeq.current) return;
       setOverview(ov);
       setAlerts(al);
       setHistory(h);
@@ -180,7 +207,10 @@ export default function App() {
         setSelectedAsset(ov.assets[0].asset_id);
       }
     } catch (e) {
-      setError(`Backend unreachable. Start it with: uvicorn app.main:app --port 8000 (${e.message})`);
+      if (seq !== requestSeq.current) return;
+      setError(
+        `Backend unreachable. The dashboard retries every 5 seconds. Start the backend with: uvicorn app.main:app --port 8000 (${e.message})`
+      );
     }
   }, [selectedAsset]);
 
@@ -253,8 +283,17 @@ export default function App() {
     (a, b) => ['NORMAL', 'WARNING', 'CRITICAL', 'UNKNOWN'].indexOf(a) - ['NORMAL', 'WARNING', 'CRITICAL', 'UNKNOWN'].indexOf(b)
   );
   const hasProbability = assets.some((a) => a.failure_probability != null);
+  const nowMs = updatedAt ? updatedAt.getTime() : Date.now();
+  const backendDown = Boolean(error);
+  const selectedStale = selected && selected.health_status !== 'UNKNOWN' && isStale(selected.predicted_at, nowMs);
 
   const selectAsset = (assetId, openDetail = false) => {
+    if (assetId !== selectedAsset) {
+      // Do not show the previous asset's readings under the new asset name
+      // while the request for the new asset is still in flight.
+      setHealth(null);
+      setHistory(null);
+    }
     setSelectedAsset(assetId);
     if (openDetail) setTab('detail');
   };
@@ -287,16 +326,20 @@ export default function App() {
           </div>
           <div className="topbar-right">
             <span
-              className={`engine-pill ${mlOnline ? '' : 'offline'}`}
+              className={`engine-pill ${mlOnline && !backendDown ? '' : 'offline'}`}
               data-testid="engine-status"
             >
               <span className="engine-dot" />
-              {mlOnline
-                ? `ML engine ${ml.model_version || ''} · simulated data`
-                : 'ML engine unavailable · placeholder mode'}
+              {backendDown
+                ? 'Backend unreachable · showing last data'
+                : mlOnline
+                  ? `ML engine ${ml.model_version || ''} · simulated data`
+                  : 'ML engine unavailable · placeholder mode'}
             </span>
             <span className="updated">
-              {updatedAt ? `Updated ${updatedAt.toLocaleTimeString()} · auto-refresh 5 s` : ''}
+              {updatedAt
+                ? `${backendDown ? 'Last successful update' : 'Updated'} ${updatedAt.toLocaleTimeString()} · ${backendDown ? 'retrying every 5 s' : 'auto-refresh 5 s'}`
+                : ''}
             </span>
           </div>
         </div>
@@ -326,7 +369,14 @@ export default function App() {
       </nav>
 
       <main className="wrap content">
-        {error && <div className="error-banner">{error}</div>}
+        {error && (
+          <div className="error-banner" role="alert">
+            <strong>{error}</strong>
+            {overview && updatedAt ? (
+              <span> Showing the last data received at {updatedAt.toLocaleTimeString()}. Values may be stale.</span>
+            ) : null}
+          </div>
+        )}
 
         <section
           id="panel-overview"
@@ -393,7 +443,15 @@ export default function App() {
                 <ResponsiveContainer width="100%" height={280}>
                   <BarChart data={riskChart} margin={{ top: 10, right: 16, left: 0, bottom: 4 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#E3EAE5" vertical={false} />
-                    <XAxis dataKey="asset" tick={{ fontSize: 11, fill: '#4E6058' }} tickLine={false} />
+                    <XAxis
+                      dataKey="asset"
+                      tick={{ fontSize: narrowChart ? 9.5 : 11, fill: '#4E6058' }}
+                      tickLine={false}
+                      interval={0}
+                      angle={narrowChart ? -38 : 0}
+                      textAnchor={narrowChart ? 'end' : 'middle'}
+                      height={narrowChart ? 58 : 30}
+                    />
                     <YAxis
                       domain={[0, 100]}
                       tick={{ fontSize: 11, fill: '#6A7A73' }}
@@ -448,9 +506,17 @@ export default function App() {
               <div className="eyebrow">Fleet register</div>
               <h2>Asset health</h2>
             </div>
-            <span className="small muted">Click a row to open the equipment detail.</span>
+            <div className="section-hints small muted">
+              <span>Click a row, or press Enter on it, to open the equipment detail.</span>
+              <span>Scroll the table sideways to see every column.</span>
+            </div>
           </div>
-          <div className="card table-wrap">
+          <div
+            className="card table-wrap"
+            tabIndex={0}
+            role="region"
+            aria-label="Asset health table. Scroll sideways to see every column."
+          >
             <table className="data" data-testid="asset-table">
               <thead>
                 <tr>
@@ -473,7 +539,14 @@ export default function App() {
                     key={a.asset_id}
                     data-asset={a.asset_id}
                     className={a.asset_id === selectedAsset ? 'selected' : ''}
+                    tabIndex={0}
                     onClick={() => selectAsset(a.asset_id, true)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        selectAsset(a.asset_id, true);
+                      }
+                    }}
                   >
                     <td>
                       <div className="asset-id">{a.asset_id}</div>
@@ -481,7 +554,20 @@ export default function App() {
                     </td>
                     <td>{a.asset_type}</td>
                     <td>{a.location}</td>
-                    <td><StatusBadge status={a.health_status} /></td>
+                    <td>
+                      <StatusBadge status={a.health_status} />
+                      {a.health_status !== 'UNKNOWN' && isStale(a.predicted_at, nowMs) && (
+                        <div className="stale-line">
+                          <span
+                            className="badge badge-stale"
+                            data-stale="true"
+                            title="The latest prediction is old. This status may not reflect the asset now."
+                          >
+                            Stale · {formatAge(a.predicted_at, nowMs)}
+                          </span>
+                        </div>
+                      )}
+                    </td>
                     <td><ProbabilityBar probability={a.failure_probability} status={a.health_status} /></td>
                     <td>{isPlaceholderModel(a.model_version) ? <span className="muted">—</span> : a.risk_level}</td>
                     <td><AnomalyBadge detected={a.anomaly_detected} alertType={a.alert_type} /></td>
@@ -515,7 +601,7 @@ export default function App() {
               <select
                 aria-label="Select asset"
                 value={selectedAsset}
-                onChange={(e) => setSelectedAsset(e.target.value)}
+                onChange={(e) => selectAsset(e.target.value)}
               >
                 {assets.map((a) => (
                   <option key={a.asset_id} value={a.asset_id}>
@@ -535,8 +621,27 @@ export default function App() {
                     {selected?.name} · {selected?.asset_type} · {selected?.location}
                   </div>
                 </div>
-                <StatusBadge status={selected?.health_status || 'UNKNOWN'} />
+                <div className="detail-status">
+                  <StatusBadge status={selected?.health_status || 'UNKNOWN'} />
+                  {selectedStale && (
+                    <span className="badge badge-stale" data-stale="true">
+                      Stale · {formatAge(selected?.predicted_at, nowMs)}
+                    </span>
+                  )}
+                </div>
               </div>
+
+              {selectedStale && (
+                <div className="callout callout-stale" data-testid="stale-warning">
+                  <div className="callout-title">
+                    Stale data — last prediction {formatAge(selected?.predicted_at, nowMs)} ago
+                  </div>
+                  <div>
+                    This status may not reflect the asset now. Check the sensor feed or simulator.
+                    Last prediction: {formatTime(selected?.predicted_at)}.
+                  </div>
+                </div>
+              )}
 
               <div className={`callout ${calloutClass(selected || {})}`} data-testid="anomaly-note">
                 <div className="callout-title">{calloutTitle(selected || {})}</div>
@@ -583,8 +688,17 @@ export default function App() {
                 <div className="kv">
                   <div className="kv-label">Stored readings</div>
                   <div className="kv-value">
-                    {health?.reading_count ?? '—'}
-                    <span className="small muted"> readings · {health?.prediction_count ?? '—'} predictions</span>
+                    {health ? (
+                      <>
+                        {health.reading_count}
+                        <span className="small muted">
+                          {' '}{health.reading_count === 1 ? 'reading' : 'readings'} · {health.prediction_count}{' '}
+                          {health.prediction_count === 1 ? 'prediction' : 'predictions'}
+                        </span>
+                      </>
+                    ) : (
+                      '—'
+                    )}
                   </div>
                 </div>
               </div>
@@ -653,6 +767,10 @@ export default function App() {
                     <div className="sensor-value small">{formatTime(latestReading.recorded_at)}</div>
                   </div>
                 </div>
+              ) : health === null && !backendDown ? (
+                <div className="empty">Loading readings for {selectedAsset}…</div>
+              ) : health === null ? (
+                <div className="empty">Reading data is not available while the backend is unreachable.</div>
               ) : (
                 <div className="empty">No readings stored for this asset yet.</div>
               )}
@@ -662,17 +780,31 @@ export default function App() {
               <div className="card-head">
                 <h3>Historical sensor trends</h3>
               </div>
-              <div className="chart-note">
-                {chartData.length === 1 ? 'Last 1 reading' : `Last ${chartData.length} readings`} for {selectedAsset}. Each point is one stored sensor reading.
-              </div>
-              {chartData.length === 0 ? (
-                <div className="empty">No readings yet for this asset.</div>
+              {history === null ? (
+                <>
+                  <div className="chart-note">
+                    {backendDown
+                      ? 'Reading data is not available while the backend is unreachable.'
+                      : `Loading readings for ${selectedAsset}…`}
+                  </div>
+                  {!backendDown && <div className="empty">Fetching stored readings…</div>}
+                </>
+              ) : chartData.length === 0 ? (
+                <>
+                  <div className="chart-note">No readings are stored for {selectedAsset} yet.</div>
+                  <div className="empty">No readings yet for this asset.</div>
+                </>
               ) : (
-                <div data-testid="trend-charts">
-                  {SENSOR_STYLE.map(({ key, title, color }) => (
-                    <TrendChart key={key} title={title} dataKey={key} color={color} data={chartData} />
-                  ))}
-                </div>
+                <>
+                  <div className="chart-note">
+                    {chartData.length === 1 ? 'Last 1 reading' : `Last ${chartData.length} readings`} for {selectedAsset}. Each point is one stored sensor reading.
+                  </div>
+                  <div data-testid="trend-charts">
+                    {SENSOR_STYLE.map(({ key, title, color }) => (
+                      <TrendChart key={key} title={title} dataKey={key} color={color} data={chartData} />
+                    ))}
+                  </div>
+                </>
               )}
             </div>
           </div>
