@@ -59,3 +59,7 @@ desktop.ini
 .vscode/*
 !.vscode/extensions.json
 *.swp
+
+# --- Office temp/lock files and local duplicate copies ---
+~$*
+docs/presentation/* 1.pptx
