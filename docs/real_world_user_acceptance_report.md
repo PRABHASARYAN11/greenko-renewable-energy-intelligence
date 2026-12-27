@@ -365,4 +365,38 @@ Robustness checks on the isolated backend (15 payloads):
 
 ### 11.4 Additional limitation observed in this pass
 
-- **Placeholder fallback on transient inference errors.** Under low free RAM, model loading raised transient `OSError: [WinError 1450]`; the adapter stored a placeholder prediction (`placeholder-v0`, no score, no alert) for that reading. This is the documented contract (kept unchanged to preserve existing behaviour and tests), and the UI labels such rows `No prediction`. Recommendation (not applied): retry inference once and/or return 503 without storing a placeholder when the failure is not an input rejection, and monitor host free memory.
+- **Placeholder fallback on transient inference errors.** Under low free RAM, model loading raised transient `OSError: [WinError 1450]`; the adapter stored a placeholder prediction (`placeholder-v0`, no score, no alert) for that reading. This is the documented contract (kept unchanged to preserve existing behaviour and tests), and the UI labels such rows `No prediction`. Recommendation (not applied): retry inference once or/and return 503 without storing a placeholder when the failure is not an input rejection, and monitor host free memory.
+
+---
+
+## 12. Final regression and publication status (27 Dec 2026, 22:45–22:55 local time)
+
+### 12.1 Reconciliation of the shared workspace
+
+The audit ran as two concurrent sessions in one workspace. The merged tree was inspected before the final regression: `models.py` has one `__table_args__` per table and one composite index each; `database.py` has one `_ADDED_INDEXES` list using `CREATE INDEX IF NOT EXISTS` (no duplicate index definitions); `schemas.py` has one strict sensor validator; both POST endpoints call the same `ensure_registered_asset`; all list endpoints clamp `limit`; the frontend has one `requestSeq` guard and one `AnomalyBadge` component. No duplicate or conflicting logic was found.
+
+### 12.2 Tests actually executed on the final tree
+
+| Check | Command | Result |
+|---|---|---|
+| Backend tests | `cd backend && python -m pytest -q` | **42 passed**, 2 third-party warnings, 10.08 s, exit 0 |
+| ML engine tests | `PYTHONPATH=ml_engine python -m pytest tests/test_ml_engine.py -q` | **65 passed**, 1 third-party warning, 19.49 s, exit 0 |
+| Frontend tests | `cd frontend && npx vitest run` | **12 passed** (2 files: 9 App + 3 helpers), exit 0 |
+| Production build | `cd frontend && npm run build` | Built OK in 6.83 s; JS 571.41 kB (gzip 163.18 kB), CSS 15.48 kB; only the >500 kB chunk advisory |
+| Live E2E scenarios 1–4, 6, 7 | `e2e_scenarios.py --base-url http://127.0.0.1:8131 --db <temp db>` | **75/75 checks passed**, exit 0 |
+| ML unavailable (prediction fallback) | `check_ml_unavailable.py --base-url http://127.0.0.1:8132 --db <temp db>`, backend started with `GREENKO_DISABLE_ML=1` | **20/20 checks passed**, exit 0 (no fabricated score, placeholder marked, no alert) |
+| Simulator duplicate check | `simulator.py --url http://127.0.0.1:8131 --rounds 2 --interval 0.2 --mode mixed` | exit 0, 1.65 s; 16 readings added, 48 rows / 48 distinct ids, **0 duplicates**, 48 predictions |
+| Model artifact | `sha256sum ml_engine/artifacts/model_v2.joblib`; `git status --short ml_engine tests` | `587c48e5efd7d1dcb8cd219c2fa974a16cd3d190728be9cef0acf2f01c152905` (3,401,470 bytes), unchanged; no changes in `ml_engine/` or `tests/` |
+| Demo DB integrity | read-only SQLite count on `backend/greenko.db` before and after tests | 105 readings, 105 predictions (unchanged) |
+| Dashboard tabs, demo stack 5173 → 8000, headless Chrome (CDP), 1440×1000 and 390×844 | `tabs_final.mjs` (read-only) | Overview: 7 KPI values match `/api/overview` (8 / 2 / 1 / 1 / 4 / 3 / 1), 8 bars, legend present. Asset health: 8 rows, all keyboard-focusable, scroll hint present, 4 `Stale ·` badges (predictions about 1.5 h old), 4 `No prediction` rows, distinct anomaly labels. Equipment detail: 5 trend charts, SHAP log-odds values, recommendation, 7 key values. Alerts: failure-risk card and anomaly card present. ArrowRight moved focus from Overview to Asset health. **0 console errors.** Mobile 390 px: page width 390/390 (no overflow). |
+
+Already-recorded runs on the same code are not repeated here: disconnect and recovery (§4.5, §11.1), concurrent ingestion and GET responsiveness (§4.2, §11.1), 1k / 10k / 50k behaviour (§4.1, §11.1), invalid and extreme inputs, duplicate alerts, stale and offline states (§4.3, §4.4, §11.2).
+
+### 12.3 GitHub publication status
+
+- **Repository:** https://github.com/PRABHASARYAN11/greenko-renewable-energy-intelligence (public, branch `main`).
+- **Published fix commits:** `1f8b82d` (fixes, tests, report, screenshots) and `226c824` (removes stray Office lock files and a local poster copy from the tree, adds ignore rules; local files kept). This documentation addendum is the next docs-only commit on `main`.
+- **Checks:** `git ls-remote origin main` matched local `HEAD` (code commit `226c824`), the working tree was clean, the report raw URL returned HTTP 200 and the repository page returned HTTP 200.
+- **Demo servers:** backend `127.0.0.1:8000` (fixed code, unchanged demo data) and Vite `127.0.0.1:5173` are running.
+
+**Final verdict: READY FOR GREENKO DEMO** as an academic prototype on synthetic data, with the limitations in §9 and §11.4 (no production readiness, no industrial validation). No open blocker for the local demonstration.

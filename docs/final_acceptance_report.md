@@ -408,3 +408,30 @@ real simulator or documented company-demo sensor inputs; no output was fabricate
 **Final verdict:** All requested acceptance gates passed in owned scope. The platform is
 ready for the company demonstration as a research prototype with the limitations stated
 above; it is not production-validated.
+
+---
+
+## 9. Post-release addendum — real-world UX and performance audit (27 December 2026)
+
+This report is the Task 6 acceptance record from earlier on 27 December 2026. A later
+audit on the same day tested the prototype as an operations engineer, ran stress tests
+on isolated databases and fixed verified defects. Full details, measurements and
+before/after tables are in `docs/real_world_user_acceptance_report.md`. Sections 1–8
+above are not rewritten.
+
+- **Changes after this report:** UTC-offset timestamps in API responses; stale-data
+  and offline indicators; asset-selection race fix; mobile chart labels; anomaly badge
+  wording; strict sensor validation and clean 422 handler; registered-asset check on
+  POST; limit clamping; composite indexes for per-asset history; SQLite WAL and busy
+  timeout; sync (thread-pool) endpoints; keyboard-operable table rows; simulator
+  `--url` option.
+- **Final regression on the merged code (same day, commit `226c824`):** backend
+  **42 passed** (was 38; 4 tests added), ML **65 passed**, frontend **12 passed**
+  (was 9; 3 helper tests added), production build OK (6.83 s), live E2E **75/75**,
+  ML-unavailable **20/20**, all four dashboard tabs verified on the demo stack with
+  0 console errors. Demo database data unchanged: 105 readings, 105 predictions.
+- **Model artifact:** unchanged, SHA-256
+  `587c48e5efd7d1dcb8cd219c2fa974a16cd3d190728be9cef0acf2f01c152905`.
+- **GitHub:** https://github.com/PRABHASARYAN11/greenko-renewable-energy-intelligence
+  (branch `main`). `docs/real_world_user_acceptance_report.md` gives the verdict
+  **READY FOR GREENKO DEMO** as a synthetic-data academic prototype only.

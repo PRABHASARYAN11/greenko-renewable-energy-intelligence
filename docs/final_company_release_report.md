@@ -11,6 +11,15 @@ publication and final verification
 > Greenko, and has not been deployed at Greenko or at any facility. It is not validated
 > on real equipment and must not be used for maintenance or safety decisions.
 
+> **Post-release addendum (27 December 2026, evening):** after this release report, a
+> real-world UX and performance audit was completed and published to `main` (fix commits
+> `1f8b82d` and `226c824`). Current automated results: backend **42 passed** (was 38), ML
+> **65 passed**, frontend **12 passed** (was 9), production build OK, live E2E **95/95**
+> (75 + 20), all four dashboard tabs re-verified on the demo stack with 0 console errors.
+> Demo DB data is unchanged (105 readings / 105 predictions) and the model artifact
+> SHA-256 is unchanged. Full details: `docs/real_world_user_acceptance_report.md`. The
+> sections below describe the release state on the afternoon of 27 December 2026.
+
 ---
 
 ## 1. Completed work at a glance
