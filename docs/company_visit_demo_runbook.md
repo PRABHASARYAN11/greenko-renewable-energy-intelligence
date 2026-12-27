@@ -219,20 +219,26 @@ readings rejected.
 ## 7. How predictions reach the dashboard
 
 - The dashboard at **http://127.0.0.1:5173** polls the API every **5 seconds** and
-  shows the last update time in the header.
-- Header pill: `ML engine v2 · simulated data` (green) or
-  `ML engine unavailable · placeholder mode` (red).
-- **Overview cards:** Total equipment, Healthy, Warning, Critical, Unknown, Anomaly
-  flagged, Unreliable readings. Counts come from the latest prediction per asset.
-- **Legend:** NORMAL (● green), WARNING (▲ amber), CRITICAL (■ red), UNKNOWN
-  (`? No prediction`, grey dashed), `Unusual readings` (anomaly only), `Unreliable (out
-  of range)`.
-- **Failure probability by asset** bar chart (colored by status).
-- **Asset health table:** asset, type, location, health badge, probability bar, risk,
-  anomaly badge, reading range (`In range` / `Unreliable (out of range)` / `—`), top
-  sensor factors with direction arrows and `SHAP ±x.xxxx log-odds`, maintenance
-  recommendation, last prediction time. Click a row to open the detail below.
-- **Equipment detail:**
+  shows the last update time in the header. It has four tabs: **Overview**,
+  **Asset health**, **Equipment detail** and **Alerts** (with a count badge).
+- Header: original renewable-energy emblem, title, engine pill
+  (`ML engine v2 · simulated data` in green or
+  `ML engine unavailable · placeholder mode` in red) and the last update time.
+- **Overview tab:**
+  - **Overview cards:** Total equipment, Healthy, Warning, Critical, Unknown, Anomaly
+    flagged, Unreliable readings. Counts come from the latest prediction per asset.
+  - **Legend:** NORMAL (● green), WARNING (▲ amber), CRITICAL (■ red), UNKNOWN
+    (`? No prediction`, grey dashed), `Unusual readings` (anomaly only), `Unreliable (out
+    of range)`.
+  - **Failure probability by asset** bar chart (colored by status; dashed lines mark the
+    30 % warning and 60 % critical thresholds) and a "How scores are classified" panel.
+- **Asset health tab:**
+  - **Asset health table:** asset, type, location, health badge, probability bar, risk,
+    anomaly badge, reading range (`In range` / `Unreliable (out of range)` / `—`), top
+    sensor factors with direction arrows and `SHAP ±x.xxxx log-odds`, maintenance
+    recommendation, last prediction time. Click a row to open the **Equipment detail**
+    tab for that asset. The table scrolls horizontally on narrow screens.
+- **Equipment detail tab** (asset selector at the top right):
   - status badge and reliability/risk/anomaly callout;
   - failure probability, risk classification, anomaly flag, reading range, model
     (`v2 · simulated`), latest prediction, stored reading/prediction counts;
@@ -246,7 +252,7 @@ readings rejected.
   - latest sensor values;
   - **Historical sensor trends** — five line charts (temperature, vibration, pressure,
     speed, current) built from the last stored readings for the selected asset.
-- **Alerts section** with two cards (section 8).
+- **Alerts tab** with two cards (section 8).
 - **Footer:** prototype disclaimer and "Not endorsed by Greenko".
 
 ---
@@ -327,10 +333,11 @@ excluded.
 9. **Decide on the honesty statement:** say "synthetic data / academic prototype / not
    validated on real equipment" at the start and in the close.
 
-If you cannot start from a clean database (for example, the current database already
-contains demo data: 4 healthy, 3 warning, 1 critical, 5 anomaly flagged, 2 unreliable),
-the demo still works, but old rows do not show numeric SHAP values (they show text
-factors only). A clean start avoids that.
+If you cannot start from a clean database (for example, the local database already
+contains demo data from the final clean run: 2 healthy, 1 warning, 1 critical, 4
+unknown, 3 anomaly flagged, 1 unreliable), the demo still works. A clean start gives
+the exact sequence in section 12. The database file is local runtime data and is not
+part of the Git repository.
 
 ---
 
@@ -420,21 +427,28 @@ in this mode because a temporary database is used.
 ## 11. Five-minute live demonstration sequence
 
 **Setup for the demo:** clean database (section 9, step 4), backend on 8000, frontend on
-5173, simulator window open in `simulator\`. Type commands into the simulator window,
-and click dashboard rows with the mouse. Keep the nice-to-have API window closed unless
-asked.
+5173, simulator window open in `simulator\`. Type commands into the simulator window.
+The dashboard opens on the Overview tab; open **Asset health** to show the table. Click
+a row to open the **Equipment detail** tab for that asset. Keep the nice-to-have API
+window closed unless asked.
 
-**Pre-staged screenshots** (current dashboard, captured 27 Dec 2026) are in
-`docs/screenshots/` if the projector or browser has a problem:
-`dashboard-overview.png`, `company-demo-pump01-critical.png`,
-`company-demo-motor02-anomaly-only.png`, `asset-detail-unreliable-bearing02.png`.
+**Pre-staged screenshots** (redesigned dashboard, clean demo run, captured 27 Dec 2026)
+are in `docs/screenshots/` if the projector or browser has a problem:
+`dashboard-overview.png`, `company-demo-asset-health.png`,
+`company-demo-pump01-critical.png`, `company-demo-motor02-anomaly-only.png`,
+`asset-detail-unreliable-bearing02.png`, `company-demo-alerts.png`,
+`dashboard-ml-unavailable.png`, `dashboard-mobile.png`.
 The counts in a screenshot are from the run at capture time; the live demo before a
 database reset uses the current database, so its counts will differ.
+
+**One-slide poster and repository:** `docs/presentation/greenko_company_visit_poster.pptx`
+(editable, one 16:9 slide) and `.pdf`; public source:
+https://github.com/PRABHASARYAN11/greenko-renewable-energy-intelligence
 
 | Time | Step | What you do | What you say (short) | What the audience should see |
 |---|---|---|---|---|
 | 0:00–0:30 | 1. Problem | No computer action. | "Renewable plants run turbines, pumps, motors and bearings. Unplanned failures cost money. We built a prototype that takes sensor readings, estimates failure risk, explains the result and warns when the reading is outside what the model knows." Add: "It is an academic prototype on simulated data, not an official Greenko project and not validated on real equipment." | Attention on you. |
-| 0:30–1:00 | 2. Dashboard and 8 assets | Show http://127.0.0.1:5173. Point to the overview cards, then the asset table. | "Eight simulated assets: two hydro turbines, two cooling pumps, two generator motors, two bearings. With a clean database every asset is UNKNOWN — 'No prediction' — because no reading has been scored yet. The header shows ML engine v2 and simulated data." | Total equipment 8, Unknown 8, "No predictions yet" chart message, all rows "No prediction". |
+| 0:30–1:00 | 2. Dashboard and 8 assets | Show http://127.0.0.1:5173. Point to the overview cards, then open the **Asset health** tab for the asset table. | "Eight simulated assets: two hydro turbines, two cooling pumps, two generator motors, two bearings. With a clean database every asset is UNKNOWN — 'No prediction' — because no reading has been scored yet. The header shows ML engine v2 and simulated data." | Total equipment 8, Unknown 8, "No predictions yet" chart message, all rows "No prediction". |
 | 1:00–1:30 | 3. Normal operation | In the simulator window: `python simulator.py --asset TURBINE_01 --mode normal --rounds 3 --interval 1` then click the `TURBINE_01` row. | "Normal readings sit near the middle of the training range. Risk is NORMAL, around 7–10 %, in range, not flagged. Recommendation: no action needed — continue normal monitoring." Point to factors: mostly 'lowers model score'. | TURBINE_01 Normal, probability low (~7–10 %), risk NORMAL, anomaly "Not flagged", Reading range "In range". Detail card "No anomaly: readings match the training pattern". |
 | 1:30–2:30 | 4. Gradual degradation | In the simulator window: `python simulator.py --asset PUMP_01 --mode degradation --rounds 25 --interval 1` (takes about 25 s; start talking while it runs). Then click `PUMP_01`. | "Now a cooling pump degrades slowly over 25 steps: temperature, vibration and pressure rise, speed drops slightly, and all values stay inside the training range. Watch the probability climb from about 7 % toward the warning band. Small dips are normal: the model is a tree model with step thresholds, so it is not perfectly smooth." | Command prints rounds 1…25 OK. PUMP_01 moves to WARNING/CRITICAL (verified runs: 0.51 WARNING, 0.61 CRITICAL, 0.65 CRITICAL). Reading range stays "In range". |
 | 2:30–3:00 | 5. Warning or critical prediction | Point to the PUMP_01 row/card and its detail. | "At 0.65 it is CRITICAL: the WARNING threshold is 0.30 and CRITICAL is 0.60. The recommendation changes to 'Inspect the asset soon ... Plan a maintenance check before further operation.' The factors show what raised the score: vibration, pressure, temperature, with SHAP values in log-odds. SHAP explains the model's score; it does not prove a physical cause." | Badge Critical, probability ~51–65 %, risk CRITICAL, alert "Failure risk", recommendation "Inspect the asset soon. Main risk drivers: vibration, pressure, temperature..." SHAP values for the 3 sensors. |
@@ -524,7 +538,8 @@ Notes:
 | Simulator: `FAILED ... <urlopen error ...>` | Backend not running. Start the backend, then run the simulator command again. |
 | Header shows "ML engine unavailable · placeholder mode" | Check: (1) did you set `GREENKO_DISABLE_ML=1` in that window? Open a fresh window; (2) is `ml_engine` importable (run from `backend\` the same Python that has scikit-learn 1.10.0, xgboost 3.5.0, shap 0.54.1)? Check the backend log line `ML adapter status`. |
 | Dashboard numbers do not change after a simulator command | The page refreshes every 5 s; wait one cycle or click the row again. Confirm the command printed `OK`. |
-| Table looks cut off on the right | The table is wider than the window; scroll it horizontally, or zoom the browser out to 90 %. The detail panel below has all fields. |
+| Table looks cut off on the right | The table is wider than the window; scroll it horizontally, or zoom the browser out to 90 %. The **Equipment detail** tab has all fields. |
+| Cannot find the asset table or equipment detail | Use the tabs under the header: **Overview**, **Asset health**, **Equipment detail**, **Alerts**. Clicking a row in Asset health opens Equipment detail. |
 | Old rows show text factors without `SHAP ... log-odds` | Those predictions were stored before `factor_details` existed (legacy rows). New readings show SHAP values. Start from a clean database for the demo. |
 | `python` not found / wrong Python | Use the same interpreter that has the packages installed. In this project that is Python 3.14.3; use `.\.venv\Scripts\python.exe` if a local `.venv` exists. |
 | Frontend port 5173 in use | Close the other Vite window, or use the URL printed in the Vite output. |

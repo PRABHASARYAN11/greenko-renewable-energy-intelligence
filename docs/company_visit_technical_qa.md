@@ -169,13 +169,19 @@ versions; other Python packages resolved to newer versions and still passed test
 ## 3. React and dashboard
 
 **Q20. How is the dashboard structured?**
-`App.jsx` holds state and layout; `components.jsx` has `StatusBadge`, `AnomalyBadge`,
+`App.jsx` holds state, layout and the section tabs; `brand.jsx` contains the original
+renewable-energy emblem (three leaves as a turbine runner above water lines — it is
+not based on the Greenko logo); `components.jsx` has `StatusBadge`, `AnomalyBadge`,
 `StatCard`, `ProbabilityBar`, `ReliabilityBadge`, `FactorList`; `helpers.js` handles
-formatting and alert splitting; `api.js` wraps the fetch calls. Sections: header
-(engine pill + update time), overview cards, legend, failure probability bar chart,
-asset table, equipment detail (callout, key values, warnings, factors with SHAP,
-recommendation, model explanation, latest sensors, five history charts), and two alert
-cards.
+formatting and alert splitting; `api.js` wraps the fetch calls. Header: brand, engine
+pill and update time. Four tabs replace the earlier single long page: **Overview**
+(overview cards, legend, failure probability bar chart with dashed 30 % / 60 %
+threshold lines and a risk-level panel), **Asset health** (asset table),
+**Equipment detail** (asset selector; callout, key values, warnings, factors with SHAP,
+recommendation, model explanation, latest sensors, five history charts) and **Alerts**
+(failure-risk and anomaly cards, plus a count badge on the tab). Clicking a table row
+opens the Equipment detail tab for that asset. The CSS is responsive; inactive tabs
+stay in the DOM (hidden) so polling continues and the existing tests pass unchanged.
 
 **Q21. How does the dashboard get data? Polling or WebSockets?**
 Polling every 5 seconds (`setInterval`) with parallel `fetch` calls to
@@ -186,8 +192,9 @@ wasted requests.
 
 **Q22. Why Recharts? What do the charts show?**
 Recharts is a React-native charting library. There is a fleet bar chart of failure
-probability (colored by health status, built from the latest predictions) and five line
-charts in the detail panel (temperature, vibration, pressure, speed, current) built
+probability (colored by health status, built from the latest predictions, with dashed
+reference lines at the 30 % warning and 60 % critical thresholds) and five line charts
+in the Equipment detail tab (temperature, vibration, pressure, speed, current) built
 from stored readings returned by `/api/readings/{asset}/history`. No chart uses
 fabricated or decorative data.
 
@@ -604,7 +611,7 @@ containerization and CI/CD would normally be added.
 **Q79. What tests exist?**
 ML engine: 65 pytest tests (`python -m pytest tests/test_ml_engine.py -q`), covering
 contract fields and types, validation, artifact errors, anomaly/range rules,
-explanations, determinism, evaluation helpers and demo scripts. Backend: 35 pytest
+explanations, determinism, evaluation helpers and demo scripts. Backend: 38 pytest
 tests (`cd backend; python -m pytest tests -q`) covering ingestion, 422 rollback,
 history, prediction fields, placeholder, health, overview counts and alerts. Frontend:
 9 Vitest tests (`cd frontend; npx vitest run`) covering statuses, counts, SHAP display,

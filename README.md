@@ -11,7 +11,35 @@ engineer).
 > is **not production ready**, is **not** officially used or endorsed by Greenko, and
 > must not be used for safety or maintenance decisions.
 
+**Repository (public):** https://github.com/PRABHASARYAN11/greenko-renewable-energy-intelligence  
+**Company-visit poster (one 16:9 slide):** `docs/presentation/greenko_company_visit_poster.pptx` (editable) · `docs/presentation/greenko_company_visit_poster.pdf`  
+**Final release report:** `docs/final_company_release_report.md`
+
 ![Dashboard overview](docs/screenshots/dashboard-overview.png)
+
+## Final release (27 December 2026)
+
+- **Redesigned dashboard** (`frontend/`): an original renewable-energy emblem
+  (`frontend/src/brand.jsx`, `frontend/public/favicon.svg`), a refined green corporate
+  theme, and four tabs instead of one long page: **Overview**, **Asset health**,
+  **Equipment detail** and **Alerts**. The layout is responsive. All API integrations,
+  charts, asset monitoring, alerts, predictions, SHAP explanations and simulator
+  workflows are preserved. Inactive tabs stay mounted (hidden), so data keeps updating
+  every 5 s.
+- **One-slide company-visit poster**: editable PPTX + matching PDF (converted from the
+  PPTX), built only from verified project numbers and the actual dashboard screenshot.
+- **Public GitHub repository**: published on 27 Dec 2026 with the owner's confirmation.
+  Excluded: `references/` (no licence), `.venv_ml/`, `node_modules/`, `dist/`, databases,
+  caches, `$TEMP/` and any secrets.
+- **Fresh screenshots** (clean demo run, 27 Dec 2026) in `docs/screenshots/`:
+  `dashboard-overview.png`, `company-demo-asset-health.png`,
+  `company-demo-pump01-critical.png`, `company-demo-motor02-anomaly-only.png`,
+  `asset-detail-unreliable-bearing02.png`, `company-demo-alerts.png`,
+  `dashboard-ml-unavailable.png`, `dashboard-mobile.png`.
+- **Verified in the final check**: backend **38 passed**, ML **65 passed**, frontend
+  **9 passed**, production build passed; model artifact unchanged (SHA-256
+  `587c48e5efd7d1dcb8cd219c2fa974a16cd3d190728be9cef0acf2f01c152905`).
+  Details: `docs/final_company_release_report.md`.
 
 ## Architecture and components
 
@@ -192,21 +220,31 @@ backend/
   tests/                 pytest (38 tests)
   requirements.txt
 frontend/
-  src/App.jsx            dashboard layout and data loading
+  src/App.jsx            dashboard shell, four section tabs, polling (5 s), charts, table,
+                         equipment detail, alerts
+  src/brand.jsx          original renewable-energy emblem (leaf runner + water lines)
   src/components.jsx     StatusBadge, AnomalyBadge, ReliabilityBadge, StatCard,
                          ProbabilityBar, FactorList (numeric SHAP log-odds + legacy text)
   src/helpers.js         formatting and alert splitting
-  src/styles.css         styling (status/reliability badges use class + icon + text)
+  src/styles.css         green corporate theme, tab layout, responsive rules, badges
+                         (status/reliability badges use class + icon + text)
   src/api.js             API client
   src/App.test.jsx       Vitest tests (9 tests)
+  public/favicon.svg     emblem favicon
   package.json, package-lock.json, vite.config.js, index.html
 simulator/
   simulator.py           stdlib-only sensor simulator
 ml_engine/               ML engineer's engine (not modified)
 references/              read-only reference repositories
 docs/
-  screenshots/           dashboard screenshots
+  screenshots/           dashboard screenshots (refreshed 27 Dec 2026)
+  presentation/          greenko_company_visit_poster.pptx and .pdf (one 16:9 slide)
+  company_visit_project_overview.md
+  company_visit_demo_runbook.md
+  company_visit_technical_qa.md
   final_integration_report.md
+  final_acceptance_report.md
+  final_company_release_report.md
 ```
 
 ## Requirements
@@ -494,29 +532,40 @@ prediction was made and gives the reason.
 
 ## Dashboard features
 
-- Header: ML engine status pill (`ML engine v2 · simulated data` or
-  `ML engine unavailable · placeholder mode`) and last update time.
-- Overview cards: total equipment, healthy, warning, critical, unknown, anomaly flagged,
-  unreliable readings.
-- Legend: badge shapes and texts for the four statuses, what an anomaly means, and that
-  an out-of-range reading is marked unreliable.
-- Failure probability chart per asset (colored by health status).
-- Asset health table: asset, type, location, health badge, probability bar, risk,
-  anomaly badge, reading range (`In range` / `Unreliable (out of range)` / `—`), top
-  sensor factors (direction arrows + numeric `SHAP ... log-odds` when available),
-  recommendation, timestamp. Click a row to open it.
-- Equipment detail: status badge, reliability/risk/anomaly callout, failure probability,
-  risk classification, anomaly flag, reading range, model version, latest prediction
-  time, stored reading/prediction counts, out-of-range sensor warnings, top contributing
-  factors with explanations, maintenance recommendation, and five historical trend
-  charts (temperature, vibration, pressure, speed, current) built from stored readings.
-- Engine explanation block: `explanation`, `calibration_note`, `explanation_scale`
-  (hidden when there is no model prediction).
-- Alerts: separate **Failure risk alerts** and **Anomaly warnings** cards, latest alert
-  per asset, with reliability badges. A placeholder row is never listed as an alert.
-- The page refreshes every 5 seconds.
+The dashboard has a dark-green header (original emblem, ML engine status pill
+`ML engine v2 · simulated data` or `ML engine unavailable · placeholder mode`, last
+update time) and four tabs:
+
+- **Overview** — overview cards (total equipment, healthy, warning, critical, unknown,
+  anomaly flagged, unreliable readings), the status legend, the failure probability bar
+  chart (colored by health status, with dashed 30 % / 60 % threshold lines) and a risk
+  level panel explaining the thresholds.
+- **Asset health** — asset table: asset, type, location, health badge, probability bar,
+  risk, anomaly badge, reading range (`In range` / `Unreliable (out of range)` / `—`),
+  top sensor factors (direction arrows + numeric `SHAP ... log-odds` when available),
+  recommendation, timestamp. Click a row to open its Equipment detail tab. The table
+  scrolls horizontally on narrow screens.
+- **Equipment detail** — asset selector; status badge; reliability/risk/anomaly
+  callout; failure probability, risk classification, anomaly flag, reading range, model
+  version, latest prediction time, stored reading/prediction counts; out-of-range
+  sensor warnings; top contributing factors with SHAP values and readable sentences;
+  maintenance recommendation; engine explanation block (`explanation`,
+  `calibration_note`, `explanation_scale`, hidden when there is no model prediction);
+  latest sensor values; and five historical trend charts (temperature, vibration,
+  pressure, speed, current) built from stored readings.
+- **Alerts** — separate **Failure risk alerts** and **Anomaly warnings** cards, latest
+  alert per asset, with reliability badges and a count badge on the tab. A placeholder
+  row is never listed as an alert.
+
+The page refreshes every 5 seconds. Inactive tabs stay mounted (hidden), so all data
+keeps updating. The layout is responsive (desktop, tablet, mobile; no horizontal page
+overflow at 390 px).
+
+![Asset health table after the clean demo run](docs/screenshots/company-demo-asset-health.png)
 
 ![Unreliable out-of-range reading, BEARING_02](docs/screenshots/asset-detail-unreliable-bearing02.png)
+
+![Failure risk alerts and anomaly warnings](docs/screenshots/company-demo-alerts.png)
 
 ![ML engine unavailable, placeholder mode](docs/screenshots/dashboard-ml-unavailable.png)
 
@@ -558,9 +607,18 @@ probabilities or physical causes, legacy rows without `factor_details` falling b
 text factors without invented numbers, out-of-range readings marked unreliable, in-range
 readings marked "In range", separated alert cards with reliability badges, placeholder
 state with no fabricated values and no reliability badge, historical trend rendering
-and asset switching, backend unreachable message.
+and asset switching, backend unreachable message. All 9 tests pass unchanged with the
+tabbed layout (inactive panels stay in the DOM).
 
 Manual end-to-end scripts: see "Demo scenarios" above.
+
+ML engine (from the project root):
+
+```powershell
+python -m pytest tests/test_ml_engine.py -q
+```
+
+Expected: **65 passed** (recorded in `ml_engine/reports/final_ml_release_audit.md`).
 
 ## Known limitations
 
@@ -596,8 +654,37 @@ Manual end-to-end scripts: see "Demo scenarios" above.
 - **`unreliable_count`/reliability badges apply to the latest prediction per asset.**
   Historical predictions keep their own fields but the overview shows only current state.
 - The reference repositories in `references/` have no LICENSE file; reuse terms are
-  unclear.
-- `ml_engine/` belongs to the ML engineer and is not changed here.
+  unclear (see "Reference data and licence" below).
+- `ml_engine/` was not modified in the frontend, poster or release work; the model
+  artifact is unchanged.
+
+## Reference data and licence
+
+- The ML engine is trained on the public simulated dataset from
+  `izmaherdian/iot-machine-failure` (`simulated_iiot_dataset.csv`, 1000 hourly rows,
+  162 simulated failures). `references/iiot-ml/` is a local clone kept for inspection
+  only. The source repository has **no LICENSE file**, so reuse terms are unclear.
+- `references/` is in `.gitignore` and is **not** included in the public repository.
+  Do not redistribute the reference CSV, notebook or reports without permission.
+- `references/industrial-platform/`
+  (`RecurringNoob/Predictive-Maintainence-For-Industrial-Machines`) also has no LICENSE
+  file and is not included.
+- The trained model `ml_engine/artifacts/model_v2.joblib` (3.4 MB) is included so the
+  local demo runs without the dataset. It stores model parameters and training-range
+  values, not dataset rows.
+- To retrain or to run `python -m ml_engine.demo_company` from a fresh clone, clone the
+  reference repository to `references/iiot-ml/` (see `ml_engine/README.md`).
+
+## Repository
+
+- Public repository:
+  https://github.com/PRABHASARYAN11/greenko-renewable-energy-intelligence (branch `main`).
+- Published on 27 Dec 2026 after the owner confirmed public visibility.
+- Not committed (see `.gitignore`): `references/`, `.venv_ml/`, `frontend/node_modules/`,
+  `frontend/dist/`, `backend/greenko.db` and other databases, `__pycache__/`,
+  `.pytest_cache/`, `.freebuff/`, `$TEMP/`, logs, `.env*` and key files.
+- The poster (`docs/presentation/`), screenshots, reports and the model artifact are
+  included.
 
 ## Constraints respected
 

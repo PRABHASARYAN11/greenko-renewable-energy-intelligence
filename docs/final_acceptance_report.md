@@ -115,7 +115,14 @@ left running.
 | `final-asset-detail-bearing01-unknown.png` | `BEARING_01` UNKNOWN / no prediction empty state |
 | `final-dashboard-ml-unavailable.png` | Missing ML model placeholder mode: all UNKNOWN, no fabricated scores |
 
-Earlier screenshots without the `final-` prefix were kept in the same folder.
+> **Final release note (27 December 2026):** these `final-*` files were captured on the
+> earlier single-page dashboard and were removed when the dashboard was redesigned
+> (tabbed layout) and new screenshots were captured. The current screenshots are
+> `dashboard-overview.png`, `company-demo-asset-health.png`,
+> `company-demo-pump01-critical.png`, `company-demo-motor02-anomaly-only.png`,
+> `asset-detail-unreliable-bearing02.png`, `company-demo-alerts.png`,
+> `dashboard-ml-unavailable.png` and `dashboard-mobile.png`; see
+> `docs/final_company_release_report.md`.
 
 ---
 

@@ -9,6 +9,13 @@
 API, simulator, SQLite and dashboard. This remains an **academic research prototype on
 synthetic data; it is not production-validated** and not industrial-ready.
 
+> **Final release update (27 December 2026).** The dashboard was redesigned after this
+> report (four tabs: Overview, Asset health, Equipment detail, Alerts; new green theme
+> and original brand mark). The screenshots were regenerated on 27 Dec 2026, and
+> `docs/screenshots/asset-detail-pump02.png` was removed with the redesign. The task
+> results below are the historical Task 3/Task 5 record. For the final state, poster and
+> GitHub publication see `docs/final_company_release_report.md`.
+
 ---
 
 ## 1. Files changed in Task 3
@@ -49,7 +56,8 @@ synthetic data; it is not production-validated** and not industrial-ready.
   reliability badges).
 - `docs/screenshots/asset-detail-unreliable-bearing02.png` — new (out-of-range reading).
 - `docs/screenshots/dashboard-ml-unavailable.png` — new (placeholder mode).
-- `docs/screenshots/asset-detail-pump02.png` — kept from the earlier task.
+- `docs/screenshots/asset-detail-pump02.png` — kept from the earlier task at that time;
+  removed in the final redesign (see the final release update note above).
 
 `simulator/` was not changed in Task 3 (it was aligned to the engine training range in
 the earlier task). `ml_engine/` and `references/` were not changed.

@@ -14,7 +14,10 @@ Prototype
 **Version:** model v2 (`ml_engine/artifacts/model_v2.joblib`, SHA-256
 `587c48e5efd7d1dcb8cd219c2fa974a16cd3d190728be9cef0acf2f01c152905`)
 **Related documents:** `README.md`, `docs/company_visit_demo_runbook.md`,
-`docs/company_visit_technical_qa.md`, `ml_engine/reports/final_ml_release_audit.md`
+`docs/company_visit_technical_qa.md`, `docs/final_company_release_report.md`,
+`ml_engine/reports/final_ml_release_audit.md`  
+**Repository (public):** https://github.com/PRABHASARYAN11/greenko-renewable-energy-intelligence  
+**Company-visit poster:** `docs/presentation/greenko_company_visit_poster.pptx` / `.pdf`
 
 ---
 
@@ -207,11 +210,12 @@ Data flow for one reading:
 
 | File | Responsibility |
 |---|---|
-| `App.jsx` | Layout, polling (5 s), overview, chart, table, detail panel, alerts |
+| `App.jsx` | Dashboard shell, four tabs (Overview, Asset health, Equipment detail, Alerts), polling (5 s), overview, chart, table, detail panel, alerts |
+| `brand.jsx` | Original renewable-energy emblem (leaf runner + water lines); not based on the Greenko logo |
 | `components.jsx` | `StatusBadge`, `AnomalyBadge`, `StatCard`, `ProbabilityBar`, `ReliabilityBadge`, `FactorList` (SHAP log-odds values) |
 | `helpers.js` | Formatting, status metadata, factor parsing, `splitAlerts` |
 | `api.js` | Fetch helpers for the API endpoints |
-| `styles.css` | Styling; badges use class + icon + text |
+| `styles.css` | Refined green corporate theme, tab layout, responsive rules; badges use class + icon + text |
 | `App.test.jsx` | Vitest tests (9 tests) |
 
 ### Simulator (`simulator/simulator.py`)
@@ -387,10 +391,10 @@ Verified on the running system (backend, SQLite, simulator, dashboard):
 | Invalid payload (missing field, wrong asset type) | HTTP 422; nothing stored |
 | Model unavailable (`GREENKO_DISABLE_ML=1`) | placeholder-v0, probability null, UNKNOWN, no alert, engine pill "ML engine unavailable · placeholder mode", no fabricated score |
 
-Automated checks: 35 backend pytest tests passed, 9 frontend Vitest tests passed,
-frontend production build completed, 65 ML engine tests passed (recorded in
-`ml_engine/reports/final_ml_release_audit.md`). The model artifact SHA-256 is unchanged:
-`587c48e5efd7d1dcb8cd219c2fa974a16cd3d190728be9cef0acf2f01c152905`.
+Automated checks (final run, 27 Dec 2026): 38 backend pytest tests passed, 9 frontend
+Vitest tests passed, frontend production build completed, 65 ML engine tests passed
+(recorded in `ml_engine/reports/final_ml_release_audit.md`). The model artifact SHA-256
+is unchanged: `587c48e5efd7d1dcb8cd219c2fa974a16cd3d190728be9cef0acf2f01c152905`.
 
 ---
 
@@ -458,3 +462,22 @@ frontend production build completed, 65 ML engine tests passed (recorded in
 > misses about seven of ten failures at the current threshold, gives no remaining useful
 > life, and is not validated for industrial use. It is not an official Greenko project
 > and has not been deployed at Greenko or any facility.
+
+---
+
+## 13. Final company-visit release (27 December 2026)
+
+- **Dashboard redesign:** four tabs (Overview, Asset health, Equipment detail, Alerts),
+  an original renewable-energy emblem (`frontend/src/brand.jsx`,
+  `frontend/public/favicon.svg`), a refined green corporate theme and a responsive
+  layout. All features are preserved (API integration, charts, asset monitoring,
+  alerts, predictions, SHAP explanations, simulator workflow).
+- **One-slide poster:** `docs/presentation/greenko_company_visit_poster.pptx` (editable,
+  one 16:9 slide) and the matching `.pdf`. It uses the actual dashboard screenshot
+  (clean demo run: Healthy 2, Warning 1, Critical 1, Unknown 4, Anomaly flagged 3,
+  Unreliable 1) and the actual model-v2 prediction for the combined-degradation example
+  (39.5 % WARNING, in range, anomaly flagged; SHAP pressure +1.0038, vibration +0.7530,
+  temperature +0.4785 log-odds).
+- **Public repository:** https://github.com/PRABHASARYAN11/greenko-renewable-energy-intelligence
+  (branch `main`). `references/` is excluded because the reference repositories have no
+  licence. See `docs/final_company_release_report.md` for the full evidence.
