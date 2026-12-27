@@ -1,0 +1,2 @@
+# Simulator uses only the Python standard library (urllib, json, argparse).
+# No third-party packages required.

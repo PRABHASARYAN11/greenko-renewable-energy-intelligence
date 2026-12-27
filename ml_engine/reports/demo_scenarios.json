@@ -1,0 +1,229 @@
+[
+  {
+    "id": "1_normal",
+    "title": "Normal operation",
+    "data_source": "SIMULATED (academic demo, not real equipment)",
+    "note": "Median of the reference data.",
+    "input": {
+      "temperature_c": 75.1,
+      "vibration_mm_s": 0.51,
+      "pressure_bar": 30.0,
+      "rpm": 1499.0,
+      "current_a": 5.0
+    },
+    "output": {
+      "failure_probability": 0.0803,
+      "risk_level": "NORMAL",
+      "anomaly_detected": false,
+      "in_training_range": true,
+      "top_factors": [
+        {
+          "feature": "vibration_mm_s",
+          "shap_value": -0.7547,
+          "direction": "decreases_risk"
+        },
+        {
+          "feature": "pressure_bar",
+          "shap_value": -0.7394,
+          "direction": "decreases_risk"
+        },
+        {
+          "feature": "current_a",
+          "shap_value": 0.3981,
+          "direction": "increases_risk"
+        }
+      ],
+      "factor_descriptions": [
+        "vibration 0.51 mm/s lowers the model's risk score",
+        "pressure 30 bar lowers the model's risk score",
+        "electrical current 5 A raises the model's risk score"
+      ],
+      "warnings": [],
+      "explanation": "Estimated failure probability 8.0 % (NORMAL). Largest factors raising the score: electrical current. Only the top 3 factors are listed. Other sensors may also contribute.",
+      "model_version": "v2",
+      "is_simulated": true
+    }
+  },
+  {
+    "id": "2_elevated_temperature",
+    "title": "Elevated temperature",
+    "data_source": "SIMULATED (academic demo, not real equipment)",
+    "note": "Temperature at the 90th percentile of the reference data.",
+    "input": {
+      "temperature_c": 81.5,
+      "vibration_mm_s": 0.51,
+      "pressure_bar": 30.0,
+      "rpm": 1499.0,
+      "current_a": 5.0
+    },
+    "output": {
+      "failure_probability": 0.1669,
+      "risk_level": "NORMAL",
+      "anomaly_detected": false,
+      "in_training_range": true,
+      "top_factors": [
+        {
+          "feature": "temperature_c",
+          "shap_value": 1.1539,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "vibration_mm_s",
+          "shap_value": -0.8581,
+          "direction": "decreases_risk"
+        },
+        {
+          "feature": "pressure_bar",
+          "shap_value": -0.8552,
+          "direction": "decreases_risk"
+        }
+      ],
+      "factor_descriptions": [
+        "temperature 81.5 \u00b0C raises the model's risk score",
+        "vibration 0.51 mm/s lowers the model's risk score",
+        "pressure 30 bar lowers the model's risk score"
+      ],
+      "warnings": [],
+      "explanation": "Estimated failure probability 16.7 % (NORMAL). Largest factors raising the score: temperature. Only the top 3 factors are listed. Other sensors may also contribute.",
+      "model_version": "v2",
+      "is_simulated": true
+    }
+  },
+  {
+    "id": "3_elevated_vibration",
+    "title": "Elevated vibration",
+    "data_source": "SIMULATED (academic demo, not real equipment)",
+    "note": "Vibration at the 90th percentile of the reference data.",
+    "input": {
+      "temperature_c": 75.1,
+      "vibration_mm_s": 0.63,
+      "pressure_bar": 30.0,
+      "rpm": 1499.0,
+      "current_a": 5.0
+    },
+    "output": {
+      "failure_probability": 0.2058,
+      "risk_level": "NORMAL",
+      "anomaly_detected": false,
+      "in_training_range": true,
+      "top_factors": [
+        {
+          "feature": "vibration_mm_s",
+          "shap_value": 1.2845,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "pressure_bar",
+          "shap_value": -0.5583,
+          "direction": "decreases_risk"
+        },
+        {
+          "feature": "temperature_c",
+          "shap_value": -0.397,
+          "direction": "decreases_risk"
+        }
+      ],
+      "factor_descriptions": [
+        "vibration 0.63 mm/s raises the model's risk score",
+        "pressure 30 bar lowers the model's risk score",
+        "temperature 75.1 \u00b0C lowers the model's risk score"
+      ],
+      "warnings": [],
+      "explanation": "Estimated failure probability 20.6 % (NORMAL). Largest factors raising the score: vibration. Only the top 3 factors are listed. Other sensors may also contribute.",
+      "model_version": "v2",
+      "is_simulated": true
+    }
+  },
+  {
+    "id": "4_combined_stress",
+    "title": "Combined stress",
+    "data_source": "SIMULATED (academic demo, not real equipment)",
+    "note": "Temperature, vibration and current at their 90th percentiles together.",
+    "input": {
+      "temperature_c": 81.5,
+      "vibration_mm_s": 0.63,
+      "pressure_bar": 30.0,
+      "rpm": 1499.0,
+      "current_a": 5.66
+    },
+    "output": {
+      "failure_probability": 0.2836,
+      "risk_level": "NORMAL",
+      "anomaly_detected": false,
+      "in_training_range": true,
+      "top_factors": [
+        {
+          "feature": "vibration_mm_s",
+          "shap_value": 1.4752,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "temperature_c",
+          "shap_value": 0.8523,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "pressure_bar",
+          "shap_value": -0.657,
+          "direction": "decreases_risk"
+        }
+      ],
+      "factor_descriptions": [
+        "vibration 0.63 mm/s raises the model's risk score",
+        "temperature 81.5 \u00b0C raises the model's risk score",
+        "pressure 30 bar lowers the model's risk score"
+      ],
+      "warnings": [],
+      "explanation": "Estimated failure probability 28.4 % (NORMAL). Largest factors raising the score: vibration, temperature. Only the top 3 factors are listed. Other sensors may also contribute.",
+      "model_version": "v2",
+      "is_simulated": true
+    }
+  },
+  {
+    "id": "5_out_of_range",
+    "title": "Out-of-range reading",
+    "data_source": "SIMULATED (academic demo, not real equipment)",
+    "note": "Vibration far above the training maximum (0.82 mm/s). The score is not reliable.",
+    "input": {
+      "temperature_c": 75.1,
+      "vibration_mm_s": 3.0,
+      "pressure_bar": 30.0,
+      "rpm": 1499.0,
+      "current_a": 5.0
+    },
+    "output": {
+      "failure_probability": 0.1784,
+      "risk_level": "NORMAL",
+      "anomaly_detected": true,
+      "in_training_range": false,
+      "top_factors": [
+        {
+          "feature": "vibration_mm_s",
+          "shap_value": 0.9408,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "pressure_bar",
+          "shap_value": -0.5452,
+          "direction": "decreases_risk"
+        },
+        {
+          "feature": "rpm",
+          "shap_value": -0.3345,
+          "direction": "decreases_risk"
+        }
+      ],
+      "factor_descriptions": [
+        "vibration 3 mm/s raises the model's risk score",
+        "pressure 30 bar lowers the model's risk score",
+        "rotational speed 1499 rpm lowers the model's risk score"
+      ],
+      "warnings": [
+        "vibration_mm_s is outside the training range (0.207864952, 0.819310757)"
+      ],
+      "explanation": "Estimated failure probability 17.8 % (NORMAL). Largest factors raising the score: vibration. Only the top 3 factors are listed. Other sensors may also contribute. Warning: vibration_mm_s outside the training range. The score for these values is not reliable.",
+      "model_version": "v2",
+      "is_simulated": true
+    }
+  }
+]

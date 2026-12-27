@@ -1,0 +1,61 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- Virtual environments (Python) ---
+.venv/
+.venv*/
+venv/
+env/
+
+# --- Node / frontend build output ---
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+*.tsbuildinfo
+
+# --- Local runtime data and databases ---
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+backend/greenko.db
+backend/*.db
+
+# --- Reference repositories (inspection only, no licence) ---
+references/
+
+# --- Local tool state, scratch files and logs ---
+.freebuff/
+$TEMP/
+*.log
+*.tmp
+tmp/
+scratch/
+
+# --- Secrets and credentials (never commit) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+secrets/
+credentials*.json
+.ssh/
+
+# --- OS and editor files ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp

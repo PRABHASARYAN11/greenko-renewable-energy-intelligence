@@ -1,0 +1,321 @@
+GREENKO AI - ML ENGINE DEMONSTRATION
+Data source: SIMULATED. Not validated on real equipment.
+Model version: v2
+Model artifact SHA-256: 587c48e5efd7d1dcb8cd219c2fa974a16cd3d190728be9cef0acf2f01c152905
+
+=== 1_normal: Normal equipment operation ===
+Note: All sensors at the median of the reference data.
+Inputs              : temperature_c 75.1 °C, vibration_mm_s 0.51 mm/s, pressure_bar 30.0 bar, rpm 1499.0 rpm, current_a 5.0 A
+
+-- median --
+Failure probability : 0.0803
+Risk classification : NORMAL
+Anomaly status      : False
+Training-range      : inside
+Top factors (SHAP in log-odds):
+  - vibration_mm_s: shap=-0.7547 (decreases_risk) | vibration 0.51 mm/s lowers the model's risk score
+  - pressure_bar: shap=-0.7394 (decreases_risk) | pressure 30 bar lowers the model's risk score
+  - current_a: shap=+0.3981 (increases_risk) | electrical current 5 A raises the model's risk score
+Explanation         : Estimated failure probability 8.0 % (NORMAL). Largest factors raising the score: electrical current. Only the top 3 factors are listed. Other sensors may also contribute.
+Recommendation      : No action needed. Continue normal monitoring.
+Warnings            : none
+Model version       : v2 | simulated data: True
+
+=== 2_gradual_temperature: Gradual temperature increase ===
+Note: Temperature rises step by step. Other sensors stay at the median. Training range: 58.79-94.26 °C.
+Inputs              : temperature_c 75.1 °C, vibration_mm_s 0.51 mm/s, pressure_bar 30.0 bar, rpm 1499.0 rpm, current_a 5.0 A
+
+-- temperature 75.1 °C --
+Failure probability : 0.0803
+Risk classification : NORMAL
+Anomaly status      : False
+Training-range      : inside
+Top factors (SHAP in log-odds):
+  - vibration_mm_s: shap=-0.7547 (decreases_risk) | vibration 0.51 mm/s lowers the model's risk score
+  - pressure_bar: shap=-0.7394 (decreases_risk) | pressure 30 bar lowers the model's risk score
+  - current_a: shap=+0.3981 (increases_risk) | electrical current 5 A raises the model's risk score
+Explanation         : Estimated failure probability 8.0 % (NORMAL). Largest factors raising the score: electrical current. Only the top 3 factors are listed. Other sensors may also contribute.
+Recommendation      : No action needed. Continue normal monitoring.
+Warnings            : none
+Model version       : v2 | simulated data: True
+Inputs              : temperature_c 78.0 °C, vibration_mm_s 0.51 mm/s, pressure_bar 30.0 bar, rpm 1499.0 rpm, current_a 5.0 A
+
+-- temperature 78 °C --
+Failure probability : 0.0963
+Risk classification : NORMAL
+Anomaly status      : False
+Training-range      : inside
+Top factors (SHAP in log-odds):
+  - vibration_mm_s: shap=-0.8307 (decreases_risk) | vibration 0.51 mm/s lowers the model's risk score
+  - pressure_bar: shap=-0.7358 (decreases_risk) | pressure 30 bar lowers the model's risk score
+  - current_a: shap=+0.4331 (increases_risk) | electrical current 5 A raises the model's risk score
+Explanation         : Estimated failure probability 9.6 % (NORMAL). Largest factors raising the score: electrical current. Only the top 3 factors are listed. Other sensors may also contribute.
+Recommendation      : No action needed. Continue normal monitoring.
+Warnings            : none
+Model version       : v2 | simulated data: True
+Inputs              : temperature_c 81.5 °C, vibration_mm_s 0.51 mm/s, pressure_bar 30.0 bar, rpm 1499.0 rpm, current_a 5.0 A
+
+-- temperature 81.5 °C --
+Failure probability : 0.1669
+Risk classification : NORMAL
+Anomaly status      : False
+Training-range      : inside
+Top factors (SHAP in log-odds):
+  - temperature_c: shap=+1.1539 (increases_risk) | temperature 81.5 °C raises the model's risk score
+  - vibration_mm_s: shap=-0.8581 (decreases_risk) | vibration 0.51 mm/s lowers the model's risk score
+  - pressure_bar: shap=-0.8552 (decreases_risk) | pressure 30 bar lowers the model's risk score
+Explanation         : Estimated failure probability 16.7 % (NORMAL). Largest factors raising the score: temperature. Only the top 3 factors are listed. Other sensors may also contribute.
+Recommendation      : No action needed. Continue normal monitoring.
+Warnings            : none
+Model version       : v2 | simulated data: True
+Inputs              : temperature_c 85.0 °C, vibration_mm_s 0.51 mm/s, pressure_bar 30.0 bar, rpm 1499.0 rpm, current_a 5.0 A
+
+-- temperature 85 °C --
+Failure probability : 0.1505
+Risk classification : NORMAL
+Anomaly status      : False
+Training-range      : inside
+Top factors (SHAP in log-odds):
+  - temperature_c: shap=+0.9571 (increases_risk) | temperature 85 °C raises the model's risk score
+  - vibration_mm_s: shap=-0.8838 (decreases_risk) | vibration 0.51 mm/s lowers the model's risk score
+  - pressure_bar: shap=-0.8396 (decreases_risk) | pressure 30 bar lowers the model's risk score
+Explanation         : Estimated failure probability 15.0 % (NORMAL). Largest factors raising the score: temperature. Only the top 3 factors are listed. Other sensors may also contribute.
+Recommendation      : No action needed. Continue normal monitoring.
+Warnings            : none
+Model version       : v2 | simulated data: True
+Inputs              : temperature_c 88.0 °C, vibration_mm_s 0.51 mm/s, pressure_bar 30.0 bar, rpm 1499.0 rpm, current_a 5.0 A
+
+-- temperature 88 °C --
+Failure probability : 0.1505
+Risk classification : NORMAL
+Anomaly status      : False
+Training-range      : inside
+Top factors (SHAP in log-odds):
+  - temperature_c: shap=+0.9571 (increases_risk) | temperature 88 °C raises the model's risk score
+  - vibration_mm_s: shap=-0.8838 (decreases_risk) | vibration 0.51 mm/s lowers the model's risk score
+  - pressure_bar: shap=-0.8396 (decreases_risk) | pressure 30 bar lowers the model's risk score
+Explanation         : Estimated failure probability 15.0 % (NORMAL). Largest factors raising the score: temperature. Only the top 3 factors are listed. Other sensors may also contribute.
+Recommendation      : No action needed. Continue normal monitoring.
+Warnings            : none
+Model version       : v2 | simulated data: True
+Inputs              : temperature_c 91.0 °C, vibration_mm_s 0.51 mm/s, pressure_bar 30.0 bar, rpm 1499.0 rpm, current_a 5.0 A
+
+-- temperature 91 °C --
+Failure probability : 0.1505
+Risk classification : NORMAL
+Anomaly status      : False
+Training-range      : inside
+Top factors (SHAP in log-odds):
+  - temperature_c: shap=+0.9571 (increases_risk) | temperature 91 °C raises the model's risk score
+  - vibration_mm_s: shap=-0.8838 (decreases_risk) | vibration 0.51 mm/s lowers the model's risk score
+  - pressure_bar: shap=-0.8396 (decreases_risk) | pressure 30 bar lowers the model's risk score
+Explanation         : Estimated failure probability 15.0 % (NORMAL). Largest factors raising the score: temperature. Only the top 3 factors are listed. Other sensors may also contribute.
+Recommendation      : No action needed. Continue normal monitoring.
+Warnings            : none
+Model version       : v2 | simulated data: True
+Inputs              : temperature_c 94.0 °C, vibration_mm_s 0.51 mm/s, pressure_bar 30.0 bar, rpm 1499.0 rpm, current_a 5.0 A
+
+-- temperature 94 °C --
+Failure probability : 0.1505
+Risk classification : NORMAL
+Anomaly status      : False
+Training-range      : inside
+Top factors (SHAP in log-odds):
+  - temperature_c: shap=+0.9571 (increases_risk) | temperature 94 °C raises the model's risk score
+  - vibration_mm_s: shap=-0.8838 (decreases_risk) | vibration 0.51 mm/s lowers the model's risk score
+  - pressure_bar: shap=-0.8396 (decreases_risk) | pressure 30 bar lowers the model's risk score
+Explanation         : Estimated failure probability 15.0 % (NORMAL). Largest factors raising the score: temperature. Only the top 3 factors are listed. Other sensors may also contribute.
+Recommendation      : No action needed. Continue normal monitoring.
+Warnings            : none
+Model version       : v2 | simulated data: True
+Inputs              : temperature_c 95.0 °C, vibration_mm_s 0.51 mm/s, pressure_bar 30.0 bar, rpm 1499.0 rpm, current_a 5.0 A
+
+-- temperature 95 °C --
+Failure probability : 0.1505
+Risk classification : NORMAL
+Anomaly status      : True
+Training-range      : OUTSIDE
+Top factors (SHAP in log-odds):
+  - temperature_c: shap=+0.9571 (increases_risk) | temperature 95 °C raises the model's risk score
+  - vibration_mm_s: shap=-0.8838 (decreases_risk) | vibration 0.51 mm/s lowers the model's risk score
+  - pressure_bar: shap=-0.8396 (decreases_risk) | pressure 30 bar lowers the model's risk score
+Explanation         : Estimated failure probability 15.0 % (NORMAL). Largest factors raising the score: temperature. Only the top 3 factors are listed. Other sensors may also contribute. Warning: temperature_c outside the training range. The score for these values is not reliable.
+Recommendation      : Readings are unusual compared with the training data. Check the sensors and the asset.
+Warnings            : ['temperature_c is outside the training range (58.7936633, 94.26365745)']
+Model version       : v2 | simulated data: True
+  CHECK: LIMITATION: out-of-range input has risk_level NORMAL (flag it with in_training_range, anomaly_detected, warnings)
+
+=== 3_increasing_vibration: Increasing vibration ===
+Note: Vibration rises step by step. Other sensors stay at the median. Training range: 0.2079-0.8193 mm/s.
+Inputs              : temperature_c 75.1 °C, vibration_mm_s 0.51 mm/s, pressure_bar 30.0 bar, rpm 1499.0 rpm, current_a 5.0 A
+
+-- vibration 0.51 mm/s --
+Failure probability : 0.0803
+Risk classification : NORMAL
+Anomaly status      : False
+Training-range      : inside
+Top factors (SHAP in log-odds):
+  - vibration_mm_s: shap=-0.7547 (decreases_risk) | vibration 0.51 mm/s lowers the model's risk score
+  - pressure_bar: shap=-0.7394 (decreases_risk) | pressure 30 bar lowers the model's risk score
+  - current_a: shap=+0.3981 (increases_risk) | electrical current 5 A raises the model's risk score
+Explanation         : Estimated failure probability 8.0 % (NORMAL). Largest factors raising the score: electrical current. Only the top 3 factors are listed. Other sensors may also contribute.
+Recommendation      : No action needed. Continue normal monitoring.
+Warnings            : none
+Model version       : v2 | simulated data: True
+Inputs              : temperature_c 75.1 °C, vibration_mm_s 0.58 mm/s, pressure_bar 30.0 bar, rpm 1499.0 rpm, current_a 5.0 A
+
+-- vibration 0.58 mm/s --
+Failure probability : 0.1166
+Risk classification : NORMAL
+Anomaly status      : False
+Training-range      : inside
+Top factors (SHAP in log-odds):
+  - pressure_bar: shap=-0.6954 (decreases_risk) | pressure 30 bar lowers the model's risk score
+  - current_a: shap=+0.3869 (increases_risk) | electrical current 5 A raises the model's risk score
+  - temperature_c: shap=-0.2847 (decreases_risk) | temperature 75.1 °C lowers the model's risk score
+Explanation         : Estimated failure probability 11.7 % (NORMAL). Largest factors raising the score: electrical current. Only the top 3 factors are listed. Other sensors may also contribute.
+Recommendation      : No action needed. Continue normal monitoring.
+Warnings            : none
+Model version       : v2 | simulated data: True
+Inputs              : temperature_c 75.1 °C, vibration_mm_s 0.63 mm/s, pressure_bar 30.0 bar, rpm 1499.0 rpm, current_a 5.0 A
+
+-- vibration 0.63 mm/s --
+Failure probability : 0.2058
+Risk classification : NORMAL
+Anomaly status      : False
+Training-range      : inside
+Top factors (SHAP in log-odds):
+  - vibration_mm_s: shap=+1.2845 (increases_risk) | vibration 0.63 mm/s raises the model's risk score
+  - pressure_bar: shap=-0.5583 (decreases_risk) | pressure 30 bar lowers the model's risk score
+  - temperature_c: shap=-0.3970 (decreases_risk) | temperature 75.1 °C lowers the model's risk score
+Explanation         : Estimated failure probability 20.6 % (NORMAL). Largest factors raising the score: vibration. Only the top 3 factors are listed. Other sensors may also contribute.
+Recommendation      : No action needed. Continue normal monitoring.
+Warnings            : none
+Model version       : v2 | simulated data: True
+Inputs              : temperature_c 75.1 °C, vibration_mm_s 0.7 mm/s, pressure_bar 30.0 bar, rpm 1499.0 rpm, current_a 5.0 A
+
+-- vibration 0.7 mm/s --
+Failure probability : 0.1844
+Risk classification : NORMAL
+Anomaly status      : False
+Training-range      : inside
+Top factors (SHAP in log-odds):
+  - vibration_mm_s: shap=+1.0226 (increases_risk) | vibration 0.7 mm/s raises the model's risk score
+  - pressure_bar: shap=-0.5713 (decreases_risk) | pressure 30 bar lowers the model's risk score
+  - rpm: shap=-0.3316 (decreases_risk) | rotational speed 1499 rpm lowers the model's risk score
+Explanation         : Estimated failure probability 18.4 % (NORMAL). Largest factors raising the score: vibration. Only the top 3 factors are listed. Other sensors may also contribute.
+Recommendation      : No action needed. Continue normal monitoring.
+Warnings            : none
+Model version       : v2 | simulated data: True
+Inputs              : temperature_c 75.1 °C, vibration_mm_s 0.78 mm/s, pressure_bar 30.0 bar, rpm 1499.0 rpm, current_a 5.0 A
+
+-- vibration 0.78 mm/s --
+Failure probability : 0.1784
+Risk classification : NORMAL
+Anomaly status      : False
+Training-range      : inside
+Top factors (SHAP in log-odds):
+  - vibration_mm_s: shap=+0.9408 (increases_risk) | vibration 0.78 mm/s raises the model's risk score
+  - pressure_bar: shap=-0.5452 (decreases_risk) | pressure 30 bar lowers the model's risk score
+  - rpm: shap=-0.3345 (decreases_risk) | rotational speed 1499 rpm lowers the model's risk score
+Explanation         : Estimated failure probability 17.8 % (NORMAL). Largest factors raising the score: vibration. Only the top 3 factors are listed. Other sensors may also contribute.
+Recommendation      : No action needed. Continue normal monitoring.
+Warnings            : none
+Model version       : v2 | simulated data: True
+
+=== 4_combined_degradation: Combined sensor degradation ===
+Note: Temperature, vibration, pressure and current all move up together (still inside the training range).
+Inputs              : temperature_c 92.0 °C, vibration_mm_s 0.8 mm/s, pressure_bar 36.0 bar, rpm 1499.0 rpm, current_a 6.4 A
+
+-- combined --
+Failure probability : 0.3952
+Risk classification : WARNING
+Anomaly status      : True
+Training-range      : inside
+Top factors (SHAP in log-odds):
+  - pressure_bar: shap=+1.0038 (increases_risk) | pressure 36 bar raises the model's risk score
+  - vibration_mm_s: shap=+0.7530 (increases_risk) | vibration 0.8 mm/s raises the model's risk score
+  - temperature_c: shap=+0.4785 (increases_risk) | temperature 92 °C raises the model's risk score
+Explanation         : Estimated failure probability 39.5 % (WARNING). Largest factors raising the score: pressure, vibration, temperature. Only the top 3 factors are listed. Other sensors may also contribute.
+Recommendation      : Schedule a maintenance check. Watch: pressure, vibration, temperature.
+Warnings            : none
+Model version       : v2 | simulated data: True
+
+=== 5_anomaly_detection: Anomaly detection ===
+Note: An unusual combination inside the training range. Shows that an anomaly flag is not the same as a high failure probability.
+Inputs              : temperature_c 88.0 °C, vibration_mm_s 0.75 mm/s, pressure_bar 30.0 bar, rpm 1499.0 rpm, current_a 6.2 A
+
+-- unusual combination --
+Failure probability : 0.2053
+Risk classification : NORMAL
+Anomaly status      : True
+Training-range      : inside
+Top factors (SHAP in log-odds):
+  - vibration_mm_s: shap=+0.9223 (increases_risk) | vibration 0.75 mm/s raises the model's risk score
+  - pressure_bar: shap=-0.6179 (decreases_risk) | pressure 30 bar lowers the model's risk score
+  - temperature_c: shap=+0.4523 (increases_risk) | temperature 88 °C raises the model's risk score
+Explanation         : Estimated failure probability 20.5 % (NORMAL). Largest factors raising the score: vibration, temperature. Only the top 3 factors are listed. Other sensors may also contribute.
+Recommendation      : Readings are unusual compared with the training data. Check the sensors and the asset.
+Warnings            : none
+Model version       : v2 | simulated data: True
+
+=== 6_out_of_training_range: Out-of-training-range readings ===
+Note: Vibration far above the training maximum (0.8193 mm/s). Inside the sanity limit, so the engine scores it and flags it.
+Inputs              : temperature_c 75.1 °C, vibration_mm_s 3.0 mm/s, pressure_bar 30.0 bar, rpm 1499.0 rpm, current_a 5.0 A
+
+-- vibration 3.0 mm/s --
+Failure probability : 0.1784
+Risk classification : NORMAL
+Anomaly status      : True
+Training-range      : OUTSIDE
+Top factors (SHAP in log-odds):
+  - vibration_mm_s: shap=+0.9408 (increases_risk) | vibration 3 mm/s raises the model's risk score
+  - pressure_bar: shap=-0.5452 (decreases_risk) | pressure 30 bar lowers the model's risk score
+  - rpm: shap=-0.3345 (decreases_risk) | rotational speed 1499 rpm lowers the model's risk score
+Explanation         : Estimated failure probability 17.8 % (NORMAL). Largest factors raising the score: vibration. Only the top 3 factors are listed. Other sensors may also contribute. Warning: vibration_mm_s outside the training range. The score for these values is not reliable.
+Recommendation      : Readings are unusual compared with the training data. Check the sensors and the asset.
+Warnings            : ['vibration_mm_s is outside the training range (0.207864952, 0.819310757)']
+Model version       : v2 | simulated data: True
+  CHECK: LIMITATION: out-of-range input has risk_level NORMAL (flag it with in_training_range, anomaly_detected, warnings)
+
+=== 7_invalid_readings: Invalid sensor readings ===
+Note: The engine rejects these inputs and gives no prediction.
+
+-- null value --
+REJECTED (PayloadError): sensor pressure_bar is null (missing value)
+
+-- NaN value --
+REJECTED (PayloadError): sensor pressure_bar must be finite
+
+-- text instead of number --
+REJECTED (PayloadError): sensor rpm must be a number, got str
+
+-- boolean instead of number --
+REJECTED (PayloadError): sensor rpm must be a number, got bool
+
+-- missing field --
+REJECTED (PayloadError): missing sensor fields: ['rpm']
+
+-- below sanity limit --
+REJECTED (SensorRangeError): sensor vibration_mm_s=-5.0 is outside the sanity range [0.0, 100.0]
+
+-- above sanity limit --
+REJECTED (SensorRangeError): sensor temperature_c=1000000.0 is outside the sanity range [-40.0, 200.0]
+
+-- bad asset type --
+REJECTED (PayloadError): asset_type must be one of ['hydro_turbine', 'pump', 'motor', 'bearing']
+
+=== LIMITATIONS ===
+- Training data is SIMULATED (1000 rows, 162 failures). No real equipment data was used.
+- No industrial validation. The model has not been checked against field measurements.
+- One sensor snapshot per request. The model has no history and cannot see trends.
+- No remaining useful life (RUL). No failure type: predicted_failure_type is always null.
+- The 0.30 / 0.60 risk thresholds are engineering defaults, not validated on field data.
+- SHAP values use the uncalibrated base model. They are not in probability units.
+- Only the top 3 factors are listed. A missing sensor can still contribute.
+- Out-of-training-range values are extrapolations. The score is not reliable.
+- risk_level comes only from failure_probability. A NORMAL level with an out-of-range flag does NOT mean the asset is safe. Check anomaly_detected, in_training_range and warnings.
+- The model is a step function (tree model). A larger sensor value can give the same or a slightly lower probability because of the learned split points.
+
+Consistency checks: 0 failure(s).
+Results written to company_demo_results.json

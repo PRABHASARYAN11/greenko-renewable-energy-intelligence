@@ -1,0 +1,67 @@
+{
+  "additivity": {
+    "max_abs_error_log_odds": 2.1457672119140625e-06
+  },
+  "determinism": {
+    "identical_repeats": true,
+    "repeats": 10
+  },
+  "temperature_sweep": [
+    {
+      "value": 70,
+      "failure_probability": 0.0697,
+      "shap_for_sensor_if_top3": -0.5098,
+      "in_training_range": true
+    },
+    {
+      "value": 80,
+      "failure_probability": 0.1443,
+      "shap_for_sensor_if_top3": 0.7178,
+      "in_training_range": true
+    },
+    {
+      "value": 90,
+      "failure_probability": 0.2042,
+      "shap_for_sensor_if_top3": 1.144,
+      "in_training_range": true
+    },
+    {
+      "value": 94,
+      "failure_probability": 0.2042,
+      "shap_for_sensor_if_top3": 1.144,
+      "in_training_range": true
+    },
+    {
+      "value": 100,
+      "failure_probability": 0.2042,
+      "shap_for_sensor_if_top3": 1.144,
+      "in_training_range": false
+    }
+  ],
+  "vibration_sweep": [
+    {
+      "value": 0.2,
+      "failure_probability": 0.0577,
+      "shap_for_sensor_if_top3": -0.881,
+      "in_training_range": false
+    },
+    {
+      "value": 0.4,
+      "failure_probability": 0.0697,
+      "shap_for_sensor_if_top3": -0.6059,
+      "in_training_range": true
+    },
+    {
+      "value": 0.6,
+      "failure_probability": 0.0979,
+      "shap_for_sensor_if_top3": 0.0,
+      "in_training_range": true
+    },
+    {
+      "value": 0.8,
+      "failure_probability": 0.1773,
+      "shap_for_sensor_if_top3": 1.1412,
+      "in_training_range": true
+    }
+  ]
+}
