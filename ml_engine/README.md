@@ -1,4 +1,4 @@
-# Greenko ML engine (v2)
+# Greenko-inspired ML engine (v2)
 
 Failure risk and anomaly detection for renewable energy equipment
 (hydro turbines, pumps, motors, bearings).
@@ -23,11 +23,9 @@ ml_engine/
   reliability_experiments.py  data checks, robustness and anomaly checks
   explain_check.py            SHAP additivity and direction check
   demo_scenarios.py           five example inputs (academic demo)
-  demo_company.py             seven-scenario company demonstration
   artifacts/    saved model (model_v2.joblib)
   reports/      evaluation_v2.md (generated), reliability_v2.json,
-                explain_check.json, demo_scenarios.json,
-                company_demo_results.json, audits and technical brief
+                explain_check.json, demo_scenarios.json, audits and technical reports
 ```
 
 Data flow: sensor dict → `validate_payload` → DataFrame (fixed column order)

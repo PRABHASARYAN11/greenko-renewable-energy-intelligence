@@ -1,12 +1,12 @@
 # Greenko Renewable Energy Intelligence Platform — Final Full-Stack Acceptance Report
 
 **Date:** 2026-12-27
-**Task:** TASK 6 — Final Full-Stack Acceptance Test & Demo Readiness
+**Task:** Final full-stack acceptance test and verification
 **Scope owned:** `backend/`, `frontend/`, `simulator/`, tests, documentation, root `.gitignore`
 **Not modified:** `ml_engine/`, `references/`, the trained model artifact
 **Docker:** Not used. No commit, push, project move or Git initialization was performed.
 
-**Readiness statement:** **Ready for the local company demonstration** as an academic
+**Readiness statement:** **Verified for local academic demonstration** as an academic
 research prototype on simulated data. All owned test suites, the production build, all
 seven live end-to-end scenarios, old-schema migration, browser rendering checks and
 fresh-environment checks passed. No blocker remains in owned scope. The platform is
@@ -115,14 +115,14 @@ left running.
 | `final-asset-detail-bearing01-unknown.png` | `BEARING_01` UNKNOWN / no prediction empty state |
 | `final-dashboard-ml-unavailable.png` | Missing ML model placeholder mode: all UNKNOWN, no fabricated scores |
 
-> **Final release note (27 December 2026):** these `final-*` files were captured on the
+> **Later update (27 December 2026):** these `final-*` files were captured on the
 > earlier single-page dashboard and were removed when the dashboard was redesigned
 > (tabbed layout) and new screenshots were captured. The current screenshots are
-> `dashboard-overview.png`, `company-demo-asset-health.png`,
-> `company-demo-pump01-critical.png`, `company-demo-motor02-anomaly-only.png`,
-> `asset-detail-unreliable-bearing02.png`, `company-demo-alerts.png`,
-> `dashboard-ml-unavailable.png` and `dashboard-mobile.png`; see
-> `docs/final_company_release_report.md`.
+> `dashboard-overview.png`, `dashboard-asset-health.png`,
+> `dashboard-pump01-critical.png`, `dashboard-motor02-anomaly-only.png`,
+> `asset-detail-unreliable-bearing02.png`, `dashboard-alerts.png`,
+> `dashboard-ml-unavailable.png` and `dashboard-mobile.png`; see `README.md` and
+> `docs/real_world_user_acceptance_report.md`.
 
 ---
 
@@ -253,7 +253,7 @@ are removed after verification.
 | Generated database | `backend/greenko.db` is **300 KB** generated demo data. | Already ignored; added broader `*.db`, `backend/*.db`, SQLite/journal patterns. An initial E2E run hit the already-running backend on port 8000 and added demo readings to this database; this does not change schema or functionality, and clean acceptance runs used isolated temp databases. |
 | Temporary files | A stray project folder literally named `$TEMP/` contained `integ_probe_scenarios.py` (1.9 KB). | Removed the stray project scratch folder/file. Added `$TEMP/` and `*.log` ignore rules. |
 | Tool state | `.freebuff/` contains two small tool metadata files (`.gitignore`, `project-id`). | Added `.freebuff/` to `.gitignore`; left files untouched. |
-| Incorrect Git root | `git rev-parse --show-toplevel` from the project root returns **`C:/Users/PRABHAS`** (the user's home directory), because no `.git` exists in the project. `git status` from the project root produces permission warnings while scanning the home directory. | **Do not initialize or commit from the home directory.** If version control is needed, initialize Git exactly at the project root and verify `git rev-parse --show-toplevel` first. No Git init/commit/push was performed here. |
+| Incorrect Git root | `git rev-parse --show-toplevel` from the project root returns **the user's home directory** (`%USERPROFILE%` on Windows), because no `.git` exists in the project. `git status` from the project root produces permission warnings while scanning the home directory. | **Do not initialize or commit from the home directory.** If version control is needed, initialize Git exactly at the project root and verify `git rev-parse --show-toplevel` first. No Git init/commit/push was performed here. |
 
 ### `.gitignore` recommendation applied
 
@@ -314,7 +314,7 @@ Existing rules retained: Python caches, `backend/greenko.db`, `frontend/node_mod
    in the shared preview browser; keyboard dropdown selection and DOM row-click handling
    were verified successfully.
 
-No blocker remains for the local company demonstration in owned scope.
+No blocker remains for local academic demonstration in owned scope.
 
 ---
 
@@ -401,12 +401,12 @@ The isolated acceptance demo state used for the final browser verification and s
 had: `TURBINE_01`/`TURBINE_02`/`MOTOR_01` NORMAL, `MOTOR_02` NORMAL anomaly-only,
 `PUMP_01` WARNING (degraded), `BEARING_02` WARNING unreliable/out of range, `PUMP_02`
 CRITICAL (degraded), `BEARING_01` UNKNOWN. All results came from the real ML engine on
-real simulator or documented company-demo sensor inputs; no output was fabricated.
+real simulator or documented scenario sensor inputs; no output was fabricated.
 
 ---
 
 **Final verdict:** All requested acceptance gates passed in owned scope. The platform is
-ready for the company demonstration as a research prototype with the limitations stated
+ready for local academic demonstration as a research prototype with the limitations stated
 above; it is not production-validated.
 
 ---
@@ -430,8 +430,11 @@ above are not rewritten.
   (was 9; 3 helper tests added), production build OK (6.83 s), live E2E **75/75**,
   ML-unavailable **20/20**, all four dashboard tabs verified on the demo stack with
   0 console errors. Demo database data unchanged: 105 readings, 105 predictions.
+  (After the later public-repository cleanup, the ML suite has 61 tests: 60 passed
+  and 1 skipped in a fresh clone without the excluded reference CSV.)
 - **Model artifact:** unchanged, SHA-256
   `587c48e5efd7d1dcb8cd219c2fa974a16cd3d190728be9cef0acf2f01c152905`.
 - **GitHub:** https://github.com/PRABHASARYAN11/greenko-renewable-energy-intelligence
-  (branch `main`). `docs/real_world_user_acceptance_report.md` gives the verdict
-  **READY FOR GREENKO DEMO** as a synthetic-data academic prototype only.
+  (branch `main`). `docs/real_world_user_acceptance_report.md` records the verdict
+  **verified for local academic demonstration** as a synthetic-data academic
+  prototype only.

@@ -22,7 +22,7 @@
 | ML engine | `ml_engine` v2 model, unchanged. SHA-256: `587c48e5efd7d1dcb8cd219c2fa974a16cd3d190728be9cef0acf2f01c152905` |
 | Isolation | All tests used temporary databases and ports `8011`, `8020`, `8021`, `8022`, `5180`. Existing user servers on `8000` and `5173` were not stopped or modified. |
 
-All audit Python processes used the isolated temporary venv at `C:/Users/PRABHAS/AppData/Local/Temp/integ_venv/Scripts/python.exe`.
+All audit Python processes used an isolated temporary virtual environment at `%TEMP%/integ_venv/Scripts/python.exe`.
 
 Measurements below are actual observed values from the isolated runs. The automated browser bridge was unavailable, so browser checks used installed Chrome via Playwright with desktop `1600x1000` and mobile `390x844` viewports.
 
@@ -395,8 +395,8 @@ Already-recorded runs on the same code are not repeated here: disconnect and rec
 ### 12.3 GitHub publication status
 
 - **Repository:** https://github.com/PRABHASARYAN11/greenko-renewable-energy-intelligence (public, branch `main`).
-- **Published fix commits:** `1f8b82d` (fixes, tests, report, screenshots) and `226c824` (removes stray Office lock files and a local poster copy from the tree, adds ignore rules; local files kept). This documentation addendum is the next docs-only commit on `main`.
+- **Published fix commits:** `1f8b82d` (fixes, tests, report, screenshots) and `226c824` (removes stray Office lock files and a local duplicate copy from the tree, adds ignore rules; local files kept). This documentation addendum is the next docs-only commit on `main`.
 - **Checks:** `git ls-remote origin main` matched local `HEAD` (code commit `226c824`), the working tree was clean, the report raw URL returned HTTP 200 and the repository page returned HTTP 200.
 - **Demo servers:** backend `127.0.0.1:8000` (fixed code, unchanged demo data) and Vite `127.0.0.1:5173` are running.
 
-**Final verdict: READY FOR GREENKO DEMO** as an academic prototype on synthetic data, with the limitations in §9 and §11.4 (no production readiness, no industrial validation). No open blocker for the local demonstration.
+**Final verdict: VERIFIED FOR LOCAL ACADEMIC DEMONSTRATION** as an academic prototype on synthetic data, with the limitations in §9 and §11.4 (no production readiness, no industrial validation). No open blocker for local demonstration.

@@ -119,7 +119,7 @@ Within the training range, a fixed-seed sample of 5000 uniform points (seed 0, `
 ## 8. Test results
 
 - Engine test suite at Task 5: **56 passed** (45 existing + 11 new). Command: `python -m pytest tests/test_ml_engine.py -q`.
-- The 45 existing tests still passed with the change. Final state (Task 8): 65 passed; see `reports/final_ml_release_audit.md`.
+- The 45 existing tests still passed with the change. Final state (Task 8): 65 passed; after public-repository cleanup: 61 tests (60 passed, 1 skipped without the excluded reference CSV); see `reports/final_ml_release_audit.md`.
 
 ## 9. Known limitations
 

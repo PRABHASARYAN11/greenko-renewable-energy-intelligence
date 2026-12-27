@@ -1,48 +1,41 @@
-# Greenko Renewable Energy Intelligence Platform — Predictive Maintenance (Prototype)
+# Renewable Energy Intelligence Platform — Predictive Maintenance (Academic Prototype)
 
-A local research prototype for renewable-energy asset monitoring and predictive
-maintenance. It has four parts: a FastAPI backend with SQLite, a React + Recharts
-dashboard, a Python sensor simulator, and an ML engine (`ml_engine/`, owned by the ML
-engineer).
+An independent academic research prototype for renewable-energy asset monitoring and
+predictive maintenance. It has four parts: a FastAPI backend with SQLite, a React +
+Recharts dashboard, a Python sensor simulator, and a machine-learning engine
+(`ml_engine/`).
 
-> **Academic research prototype — synthetic data only.**
-> This project is an academic research prototype. It uses **synthetic data** for
-> training and for simulation. It is **not a production-validated industrial system**,
-> is **not production ready**, is **not** officially used or endorsed by Greenko, and
-> must not be used for safety or maintenance decisions.
+> **Independent academic prototype — synthetic data only.**
+> This project is a Greenko-inspired academic research prototype. It uses **synthetic
+> data** for training and simulation. It is **not production ready**, is **not** an
+> official Greenko project, and is **not** affiliated with, used by or endorsed by
+> Greenko. It must not be used for safety or maintenance decisions.
 
-**Repository (public):** https://github.com/PRABHASARYAN11/greenko-renewable-energy-intelligence  
-**Company-visit poster (one 16:9 slide):** `docs/presentation/greenko_company_visit_poster.pptx` (editable) · `docs/presentation/greenko_company_visit_poster.pdf`  
-**Final release report:** `docs/final_company_release_report.md`  
-**Real-world UX, stress and reliability audit:** `docs/real_world_user_acceptance_report.md`
+- **Repository:** https://github.com/PRABHASARYAN11/greenko-renewable-energy-intelligence
+- **Technical reports:** `docs/real_world_user_acceptance_report.md`, `docs/final_acceptance_report.md`, `docs/final_integration_report.md`
+- **ML engine documentation:** `ml_engine/README.md`
 
 ![Dashboard overview](docs/screenshots/dashboard-overview.png)
 
-## Final release (27 December 2026)
+## Project status
 
-- **Redesigned dashboard** (`frontend/`): an original renewable-energy emblem
-  (`frontend/src/brand.jsx`, `frontend/public/favicon.svg`), a refined green corporate
-  theme, and four tabs instead of one long page: **Overview**, **Asset health**,
-  **Equipment detail** and **Alerts**. The layout is responsive. All API integrations,
-  charts, asset monitoring, alerts, predictions, SHAP explanations and simulator
-  workflows are preserved. Inactive tabs stay mounted (hidden), so data keeps updating
-  every 5 s.
-- **One-slide company-visit poster**: editable PPTX + matching PDF (converted from the
-  PPTX), built only from verified project numbers and the actual dashboard screenshot.
-- **Public GitHub repository**: published on 27 Dec 2026 with the owner's confirmation.
-  Excluded: `references/` (no licence), `.venv_ml/`, `node_modules/`, `dist/`, databases,
-  caches, `$TEMP/` and any secrets.
-- **Fresh screenshots** (clean demo run, 27 Dec 2026) in `docs/screenshots/`:
-  `dashboard-overview.png`, `company-demo-asset-health.png`,
-  `company-demo-pump01-critical.png`, `company-demo-motor02-anomaly-only.png`,
-  `asset-detail-unreliable-bearing02.png`, `company-demo-alerts.png`,
-  `dashboard-ml-unavailable.png`, `dashboard-mobile.png`.
-- **Verified after the real-world UX and performance audit (27 Dec 2026)**: backend
-  **42 passed**, ML **65 passed**, frontend **12 passed**, production build passed;
-  model artifact unchanged (SHA-256
+- **Dashboard** (`frontend/`): responsive React interface with an original
+  renewable-energy emblem (`frontend/src/brand.jsx`, `frontend/public/favicon.svg`) and
+  four tabs: **Overview**, **Asset health**, **Equipment detail** and **Alerts**.
+  Inactive tabs stay mounted (hidden), so data keeps updating every 5 seconds.
+- **Verified checks:** backend **42 passed**, ML **60 passed, 1 skipped** (the skipped
+  test needs the excluded reference CSV), frontend **12 passed**, and the production
+  build passed. The model artifact is unchanged (SHA-256
   `587c48e5efd7d1dcb8cd219c2fa974a16cd3d190728be9cef0acf2f01c152905`).
-  Details: `docs/real_world_user_acceptance_report.md` and
-  `docs/final_company_release_report.md`.
+- **Screenshots** in `docs/screenshots/`: `dashboard-overview.png`,
+  `dashboard-asset-health.png`, `dashboard-pump01-critical.png`,
+  `dashboard-motor02-anomaly-only.png`, `asset-detail-unreliable-bearing02.png`,
+  `dashboard-alerts.png`, `dashboard-ml-unavailable.png`, `dashboard-mobile.png`,
+  plus before/after evidence for the UX and reliability audit.
+- **Reports:** the real-world UX, stress and reliability audit is in
+  `docs/real_world_user_acceptance_report.md`; earlier acceptance and integration
+  records are in `docs/final_acceptance_report.md` and
+  `docs/final_integration_report.md`.
 
 ## Architecture and components
 
@@ -59,7 +52,7 @@ simulator/simulator.py                         frontend/ (React 18 + Vite + Rech
 │  serializers.py → explanations.py            │      backend/app/ml_adapter.py
 │  SQLite (backend/greenko.db)                 │──────────────┐  predict(sensor_payload)
 │   · assets  · sensor_readings  · predictions │              ▼
-└──────────────────────────────────────────────┘      ml_engine/  (NOT modified here)
+└──────────────────────────────────────────────┘      ml_engine/
                                                         calibrated XGBoost (failure risk)
                                                         Isolation Forest (anomaly flag)
                                                         SHAP top factors + explanations
@@ -74,7 +67,8 @@ simulator/simulator.py                         frontend/ (React 18 + Vite + Rech
   alert and overview data.
 - **ML engine** (`ml_engine/`): calibrated XGBoost classifier (failure probability and
   risk level), Isolation Forest (anomaly flag), SHAP top factors and plain-language
-  explanations. Owned by the ML engineer; not changed as part of the integration work.
+  explanations. The module is self-contained and its model artifact is included in the
+  repository.
 - **Dashboard** (`frontend/`): React 18 + Vite + Recharts. Shows fleet status, failure
   probability, reliability of readings, explanations, alerts and historical sensor
   charts from stored readings.
@@ -238,17 +232,13 @@ frontend/
   package.json, package-lock.json, vite.config.js, index.html
 simulator/
   simulator.py           stdlib-only sensor simulator
-ml_engine/               ML engineer's engine (not modified)
+ml_engine/               ML engine, model artifact, reports and academic demo scenarios
 references/              read-only reference repositories
 docs/
-  screenshots/           dashboard screenshots (refreshed 27 Dec 2026)
-  presentation/          greenko_company_visit_poster.pptx and .pdf (one 16:9 slide)
-  company_visit_project_overview.md
-  company_visit_demo_runbook.md
-  company_visit_technical_qa.md
+  screenshots/           dashboard screenshots and UX audit evidence
   final_integration_report.md
   final_acceptance_report.md
-  final_company_release_report.md
+  real_world_user_acceptance_report.md
 ```
 
 ## Requirements
@@ -263,7 +253,7 @@ docs/
 Python packages (lower bounds from `backend/requirements.txt` and
 `ml_engine/requirements.txt`). Versions verified during the final check:
 
-| Package | `requirements.txt` | Main demo env | Fresh venv |
+| Package | `requirements.txt` | Verified env | Fresh venv |
 |---|---|---|---|
 | fastapi | >=0.110 | 0.141.0 | 0.169.0 |
 | uvicorn[standard] | >=0.29 | 0.52.0 | 0.58.0 |
@@ -333,7 +323,7 @@ at startup. An older database file is upgraded in place: missing prediction colu
 The model is loaded once at startup; the log shows
 `ML adapter status: {'ml_engine_available': True, ..., 'model_version': 'v2'}`.
 
-To demonstrate the **ML model unavailable** case without changing `ml_engine/`, start a
+To test the **ML model unavailable** case without changing `ml_engine/`, start a
 backend with the ML adapter disabled:
 
 ```powershell
@@ -385,7 +375,7 @@ python simulator.py --mode normal --rounds 3                        # normal on 
 Assets: `TURBINE_01`, `TURBINE_02` (hydro_turbine), `PUMP_01`, `PUMP_02` (pump),
 `MOTOR_01`, `MOTOR_02` (motor), `BEARING_01`, `BEARING_02` (bearing).
 
-## Demo scenarios
+## Example scenarios
 
 Run the backend and frontend first. Open http://127.0.0.1:5173 to watch the dashboard
 (refresh every 5 seconds).
@@ -569,11 +559,11 @@ The page refreshes every 5 seconds. Inactive tabs stay mounted (hidden), so all 
 keeps updating. The layout is responsive (desktop, tablet, mobile; no horizontal page
 overflow at 390 px).
 
-![Asset health table after the clean demo run](docs/screenshots/company-demo-asset-health.png)
+![Asset health table after a verification run](docs/screenshots/dashboard-asset-health.png)
 
 ![Unreliable out-of-range reading, BEARING_02](docs/screenshots/asset-detail-unreliable-bearing02.png)
 
-![Failure risk alerts and anomaly warnings](docs/screenshots/company-demo-alerts.png)
+![Failure risk alerts and anomaly warnings](docs/screenshots/dashboard-alerts.png)
 
 ![ML engine unavailable, placeholder mode](docs/screenshots/dashboard-ml-unavailable.png)
 
@@ -619,7 +609,7 @@ state with no fabricated values and no reliability badge, historical trend rende
 and asset switching, backend unreachable message. All 9 tests pass unchanged with the
 tabbed layout (inactive panels stay in the DOM).
 
-Manual end-to-end scripts: see "Demo scenarios" above.
+Manual end-to-end scripts: see "Example scenarios" above.
 
 ML engine (from the project root):
 
@@ -627,7 +617,7 @@ ML engine (from the project root):
 python -m pytest tests/test_ml_engine.py -q
 ```
 
-Expected: **65 passed** (recorded in `ml_engine/reports/final_ml_release_audit.md`).
+Expected: **60 passed, 1 skipped** (61 tests collected; the skipped test needs the excluded `references/iiot-ml/simulated_iiot_dataset.csv`; recorded in `ml_engine/reports/final_ml_release_audit.md`).
 
 ## Known limitations
 
@@ -650,7 +640,7 @@ Expected: **65 passed** (recorded in `ml_engine/reports/final_ml_release_audit.m
 - **Model version coupling.** The artifact requires matching `scikit-learn` / `xgboost`
   versions (verified with 1.10.0 / 3.5.0). A mismatch gives the placeholder, not a crash.
   Other dependencies are unpinned lower bounds; a fresh install on 2026-12-27 resolved
-  to newer FastAPI/SQLAlchemy/pandas versions than the main demo environment and still
+  to newer FastAPI/SQLAlchemy/pandas versions than the verified environment and still
   passed the backend tests.
 - **Old database rows** created before the reliability/structured-factor fields were
   added have `NULL` `in_training_range`, `factor_details = '[]'` and empty explanation
@@ -664,8 +654,7 @@ Expected: **65 passed** (recorded in `ml_engine/reports/final_ml_release_audit.m
   Historical predictions keep their own fields but the overview shows only current state.
 - The reference repositories in `references/` have no LICENSE file; reuse terms are
   unclear (see "Reference data and licence" below).
-- `ml_engine/` was not modified in the frontend, poster or release work; the model
-  artifact is unchanged.
+- The model artifact is unchanged; its SHA-256 is listed in [Project status](#project-status).
 
 ## Reference data and licence
 
@@ -681,19 +670,18 @@ Expected: **65 passed** (recorded in `ml_engine/reports/final_ml_release_audit.m
 - The trained model `ml_engine/artifacts/model_v2.joblib` (3.4 MB) is included so the
   local demo runs without the dataset. It stores model parameters and training-range
   values, not dataset rows.
-- To retrain or to run `python -m ml_engine.demo_company` from a fresh clone, clone the
-  reference repository to `references/iiot-ml/` (see `ml_engine/README.md`).
+- To retrain from a fresh clone, clone the reference repository to
+  `references/iiot-ml/` (see `ml_engine/README.md`).
 
 ## Repository
 
 - Public repository:
   https://github.com/PRABHASARYAN11/greenko-renewable-energy-intelligence (branch `main`).
-- Published on 27 Dec 2026 after the owner confirmed public visibility.
+- Included: source code, tests, technical reports, screenshots and the trained model
+  artifact.
 - Not committed (see `.gitignore`): `references/`, `.venv_ml/`, `frontend/node_modules/`,
   `frontend/dist/`, `backend/greenko.db` and other databases, `__pycache__/`,
   `.pytest_cache/`, `.freebuff/`, `$TEMP/`, logs, `.env*` and key files.
-- The poster (`docs/presentation/`), screenshots, reports and the model artifact are
-  included.
 
 ## Constraints respected
 
@@ -701,5 +689,6 @@ Expected: **65 passed** (recorded in `ml_engine/reports/final_ml_release_audit.m
 - No physical IoT hardware, no ThingSpeak/MQTT polling.
 - SQLite only; no PostgreSQL.
 - No cloud credentials, no paid APIs.
-- `ml_engine/` and `references/` are not modified.
+- Reference repositories are excluded from the public repository because their licence
+  status is unclear; only the trained model artifact is redistributed.
 - No model prediction is fabricated; the placeholder is always marked.

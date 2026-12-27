@@ -129,7 +129,7 @@ No backend file was changed in this task (Agent 2 owns them).
 
 ## 6. Test results
 
-- Engine test suite at Task 6: **60 passed** (56 before this task + 4 new). Command: `python -m pytest tests/test_ml_engine.py -q`. Final state (Task 8): 65 passed; see `reports/final_ml_release_audit.md`.
+- Engine test suite at Task 6: **60 passed** (56 before this task + 4 new). Command: `python -m pytest tests/test_ml_engine.py -q`. Final state (Task 8): 65 passed; after public-repository cleanup: 61 tests (60 passed, 1 skipped without the excluded reference CSV); see `reports/final_ml_release_audit.md`.
 - Explanation check (`python -m ml_engine.explain_check`): additivity error 2.1e-6, deterministic, sweeps consistent.
 - Demo scenarios (`python -m ml_engine.demo_scenarios`): run without error, 5 outputs written.
 
@@ -138,8 +138,8 @@ No backend file was changed in this task (Agent 2 owns them).
 1. **SHAP is for the base model, not the calibrated probability.** The factors show direction and ranking. They are not probability units.
 2. **Top 3 only.** Other sensors may contribute. A missing factor is not "no effect".
 3. **Model-based, not causal.** A factor shows what the model uses. It does not show what breaks a machine.
-4. **Baseline-relative wording.** "Lowers the risk score" is relative to the model's learned baseline. A demo viewer may read it as "good". The text should be explained in the demo.
-5. **No WARNING in the five `demo_scenarios.py` cases.** Even combined stress stays at 0.284, below the 0.30 WARNING threshold. The company demo (`demo_company.py`) reaches WARNING (0.3952) with an in-range combined input. Thresholds were not tuned to make it appear.
+4. **Baseline-relative wording.** "Lowers the risk score" is relative to the model's learned baseline. A reader may read it as "good". The text should be explained when presenting the demo.
+5. **No WARNING in the five `demo_scenarios.py` cases.** Even combined stress stays at 0.284, below the 0.30 WARNING threshold. Thresholds are not tuned to make a scenario appear.
 6. **Flat outside the training range.** For out-of-range input the score does not change, but the SHAP value still changes. The explanation can look precise while the score is not reliable. The warning text addresses this, but the backend drops the text.
 7. **Sanity limits are engineering guesses** (`config.SENSOR_LIMITS`).
 8. **Synthetic data.** Results do not transfer to real equipment.
@@ -160,7 +160,7 @@ No backend file was changed in this task (Agent 2 owns them).
 - The backend now keeps `in_training_range`, `explanation`, `factor_descriptions`, `calibration_note` and `explanation_scale`. This item is resolved in the current backend files.
 - `top_factors` is still a list of text strings in the backend. The numeric SHAP value is lost at the API boundary. Decision needed from the backend owner whether to expose it.
 - The `v1` model-version fallback in the backend adapter is now `unknown`. This item is resolved.
-- No scenario in `demo_scenarios.py` reaches WARNING. The company demo (`demo_company.py`) has one in-range WARNING (0.3952).
+- No scenario in `demo_scenarios.py` reaches WARNING.
 - No real-equipment validation.
 
 ## 10. Before any real use

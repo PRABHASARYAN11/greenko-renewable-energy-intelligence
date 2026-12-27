@@ -9,12 +9,12 @@
 API, simulator, SQLite and dashboard. This remains an **academic research prototype on
 synthetic data; it is not production-validated** and not industrial-ready.
 
-> **Final release update (27 December 2026).** The dashboard was redesigned after this
+> **Later update (27 December 2026).** The dashboard was redesigned after this
 > report (four tabs: Overview, Asset health, Equipment detail, Alerts; new green theme
 > and original brand mark). The screenshots were regenerated on 27 Dec 2026, and
 > `docs/screenshots/asset-detail-pump02.png` was removed with the redesign. The task
-> results below are the historical Task 3/Task 5 record. For the final state, poster and
-> GitHub publication see `docs/final_company_release_report.md`.
+> results below are the historical Task 3/Task 5 record. For the current state, see
+> `README.md` and `docs/real_world_user_acceptance_report.md`.
 
 ---
 
